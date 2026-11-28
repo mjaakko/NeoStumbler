@@ -247,4 +247,5 @@
     <string name="map_tile_source_custom_file_title">Arquivo personalizado</string>
     <string name="map_always_in_light_mode">Mostrar mapa sempre no modo claro</string>
     <string name="permission_rationale_local_network">Usar um ponto de entrega na rede local requer a permissão de dispositivos por perto</string>
+    <string name="beacon_scan_frequency">Frequência de busca por sinalizadores Bluetooth</string>
 </resources>
