@@ -411,7 +411,7 @@ private fun MapLibreMap.setupLocationComponent(
         LocationComponentActivationOptions.builder(context, style!!)
             .locationEngine(locationEngine)
             .useDefaultLocationEngine(false)
-            .useSpecializedLocationLayer(true)
+            .useSpecializedLocationLayer(false)
             .build()
     )
     @SuppressLint("MissingPermission")
