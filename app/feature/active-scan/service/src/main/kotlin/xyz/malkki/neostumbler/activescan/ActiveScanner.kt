@@ -101,9 +101,10 @@ class ActiveScanner(
             if (scanSettings.lowBatteryThreshold == null) {
                 flowOf(true)
             } else {
-                batteryLevelMonitor.getBatteryLevelFlow().map { batteryPct ->
-                    batteryPct.toPct() >= scanSettings.lowBatteryThreshold
-                }
+                batteryLevelMonitor
+                    .getBatteryLevelFlow()
+                    .map { batteryPct -> batteryPct.toPct() >= scanSettings.lowBatteryThreshold }
+                    .distinctUntilChanged()
             }
 
         val thermalStatusFlow =
