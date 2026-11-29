@@ -28,7 +28,7 @@ val postProcessorsModule = module {
                 settings.getBooleanFlow(PreferenceKeys.FILTER_MOVING_DEVICES, true).first()
             }
         )
-    }
+    } bind xyz.malkki.neostumbler.report.postprocessor.ReportPostProcessor::class
 
     factory { HiddenWifiFilterer() } bind
         xyz.malkki.neostumbler.report.postprocessor.ReportPostProcessor::class
