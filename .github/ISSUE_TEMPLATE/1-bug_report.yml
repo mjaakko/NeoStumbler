@@ -1,12 +1,12 @@
 name: Bug report
 description: File a bug report
-labels: ["bug"]
+labels: [ "bug" ]
 body:
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: Describe what happened and what did you expect to happen 
+      description: Describe what happened and what did you expect to happen
     validations:
       required: true
   - type: input
@@ -44,9 +44,11 @@ body:
       description: Paste any log output you have here (optional)
       render: shell
   - type: checkboxes
-    id: new-bug
+    id: checklist
     attributes:
-      label: New bug
+      label: Checklist
       options:
-        - label: I have checked that this bug has not been reported before 
+        - label: I have checked that this bug has not been reported before
+          required: true
+        - label: No AI / LLM was used to create this issue (see the [AI policy](https://github.com/mjaakko/NeoStumbler/blob/master/AI_POLICY.md))
           required: true
