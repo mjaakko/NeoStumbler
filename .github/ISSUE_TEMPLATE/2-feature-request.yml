@@ -1,6 +1,6 @@
 name: Feature request
 description: Request a new feature
-labels: ["enhancement"]
+labels: [ "enhancement" ]
 body:
   - type: textarea
     id: description
@@ -20,9 +20,11 @@ body:
       label: Additional information
       description: If you have any additional information that would be useful, e.g. links to resources, include them here (optional)
   - type: checkboxes
-    id: new-bug
+    id: checklist
     attributes:
-      label: New request
+      label: Checklist
       options:
         - label: I have checked that a similar feature hasn't been requested yet
+          required: true
+        - label: No AI / LLM was used to create this issue (see the [AI policy](https://github.com/mjaakko/NeoStumbler/blob/master/AI_POLICY.md))
           required: true
