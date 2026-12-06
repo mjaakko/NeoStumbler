@@ -8,8 +8,8 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.apache.commons.io.output.CloseShieldOutputStream
 import xyz.malkki.neostumbler.data.reports.ReportExportProvider
-import xyz.malkki.neostumbler.utils.io.closeShielded
 
 /** Helper for exporting scan data as CSV files */
 class CsvExporter(private val reportExportProvider: ReportExportProvider) {
@@ -46,7 +46,7 @@ class CsvExporter(private val reportExportProvider: ReportExportProvider) {
                                     zipOutputStream.putNextEntry(ZipEntry(fileName))
 
                                     CsvWriter.builder()
-                                        .build(zipOutputStream.closeShielded())
+                                        .build(CloseShieldOutputStream.wrap(zipOutputStream))
                                         .use { csvWriter ->
                                             csvWriter.writeRecord(cursor.getHeader())
                                             cursor.use {
