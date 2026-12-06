@@ -2,7 +2,7 @@ plugins { id("convention.kotlin-library") }
 
 dependencies {
     implementation(libs.fastcsv)
-    implementation(project(":libs:utils"))
+    implementation(libs.commons.io)
 
     api(platform(libs.kotlinx.coroutinesBom))
     api(libs.kotlinx.coroutinesCore)

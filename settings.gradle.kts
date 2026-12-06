@@ -98,8 +98,6 @@ include(":libs:room-converters")
 
 include(":libs:geography")
 
-include(":libs:utils")
-
 include(":libs:ichnaea")
 
 include(":libs:executors")

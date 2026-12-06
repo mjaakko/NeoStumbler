@@ -313,7 +313,6 @@ aboutLibraries {
 dependencies {
     implementation(project(":libs:geography"))
     implementation(project(":libs:ichnaea"))
-    implementation(project(":libs:utils"))
     implementation(project(":libs:executors"))
     implementation(project(":libs:coroutine-broadcast-receiver"))
 

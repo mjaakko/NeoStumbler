@@ -121,6 +121,8 @@ geohex = { module = "org.geohex.geohex4j:geohex4j", version = "3.2.2" }
 #noinspection NewerVersionAvailable FastCSV 4.+ does not support API level <33
 fastcsv = { module = "de.siegmar:fastcsv", version = "3.7.0" }
 
+commons-io = { module = "commons-io:commons-io", version = "2.22.0" }
+
 vicoCompose = { module = "com.patrykandpatrick.vico:compose", version.ref = "vico" }
 vicoComposeMaterial3 = { module = "com.patrykandpatrick.vico:compose-m3", version.ref = "vico" }
 
