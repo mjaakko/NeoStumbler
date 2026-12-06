@@ -3,6 +3,7 @@ package convention
 import constants.AndroidSdkVersions.COMPILE_SDK
 import constants.AndroidSdkVersions.MIN_SDK
 import constants.JvmVersion
+import constants.ManagedDevices.pixel6
 
 plugins {
     id("convention.kotlin")
@@ -26,6 +27,12 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    testOptions {
+        managedDevices {
+            pixel6()
+        }
+    }
 }
 
 tasks.register("lintAll") { dependsOn(tasks.named("lintDebug")) }
@@ -40,4 +47,4 @@ tasks.register("assembleAll") {
 
 tasks.register("unitTest") { dependsOn(tasks.named("testDebugUnitTest")) }
 
-tasks.register("androidTest") { dependsOn(tasks.named("connectedAndroidTest")) }
+tasks.register("androidTest") { dependsOn(tasks.named("pixel6Api35DebugAndroidTest")) }

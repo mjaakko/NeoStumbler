@@ -4,6 +4,7 @@ import constants.AndroidSdkVersions.COMPILE_SDK
 import constants.AndroidSdkVersions.MIN_SDK
 import constants.AndroidSdkVersions.TARGET_SDK
 import constants.JvmVersion
+import constants.ManagedDevices.pixel6
 
 plugins {
     id("convention.kotlin")
@@ -44,6 +45,10 @@ android {
         unitTests {
             isIncludeAndroidResources = true
         }
+
+        managedDevices {
+            pixel6()
+        }
     }
 }
 
@@ -58,6 +63,8 @@ val assembleAll =
     }
 
 val lintAll = tasks.register("lintAll")
+
+val androidTest = tasks.register("androidTest")
 
 androidComponents {
     onVariants(selector().withBuildType("debug")) { variant ->
@@ -74,7 +81,9 @@ androidComponents {
         lintAll.configure {
             dependsOn(tasks.named("lint${variantName}Debug"))
         }
+
+        androidTest.configure {
+            dependsOn(tasks.named("pixel6Api35${variantName}DebugAndroidTest"))
+        }
     }
 }
-
-tasks.register("androidTest") { dependsOn(tasks.named("connectedAndroidTest")) }
