@@ -1,0 +1,13 @@
+Features
+* Reports now contain copies of cell towers shared by multiple network operators
+* Dynamic Bluetooth beacon scan interval
+* Added Wi-Fi RTT data to CSV exports
+* Added progress bar to CSV export notifications
+
+Fixes
+* Fixed automatic filtering of moving devices
+* Fixed a crash on the map screen on certain devices
+
+Other
+* Updated dependencies
+* Updated translations
