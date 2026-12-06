@@ -30,11 +30,6 @@ jobs:
   instrumented-test:
     name: Run instrumented tests
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        api-level: [ 35 ]
-        target: [ google_apis ]
-        arch: [ x86_64 ]
     steps:
       - name: Delete unnecessary tools
         uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
@@ -59,44 +54,12 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Cache AVD image
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: avd-cache
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-${{ matrix.api-level }}-${{ matrix.target }}-${{ matrix.arch }}
-      - name: Create AVD image
-        if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
-        with:
-          api-level: ${{ matrix.api-level }}
-          arch: ${{ matrix.arch }}
-          target: ${{ matrix.target }}
-          disk-size: 6000M
-          heap-size: 600M
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-metrics
-          disable-animations: false
-          script: echo "AVD snapshot generated"
-      - name: Run intrumented tests
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
-        timeout-minutes: 15
-        with:
-          api-level: ${{ matrix.api-level }}
-          arch: ${{ matrix.arch }}
-          target: ${{ matrix.target }}
-          disk-size: 6000M
-          heap-size: 600M
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-metrics
-          disable-animations: true
-          script: ./gradlew androidTest
+      - name: Run instrumented tests
+        run: ./gradlew androidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
       - name: Upload logs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v5
         with:
           name: logs
-          path: app/build/outputs/androidTest-results/connected/debug/**/logcat-*.txt
+          path: app/build/outputs/androidTest-results/**/logcat-*.txt
           retention-days: 1
