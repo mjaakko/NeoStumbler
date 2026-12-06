@@ -15,13 +15,19 @@ import androidx.work.hasKeyWithValueOfType
 import java.io.IOException
 import java.time.Instant
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
 import kotlin.time.measureTime
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.sample
+import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import timber.log.Timber
 
-private const val MAX_PROGRESS = 100
+private const val MAX_PROGRESS = 1000
 
 class CsvExportWorker(appContext: Context, private val params: WorkerParameters) :
     CoroutineWorker(appContext, params), KoinComponent {
@@ -68,18 +74,18 @@ class CsvExportWorker(appContext: Context, private val params: WorkerParameters)
         )
     }
 
-    override suspend fun doWork(): Result {
+    override suspend fun doWork(): Result = coroutineScope {
         if (
             !params.inputData.hasKeyWithValueOfType<Long>(INPUT_FROM) ||
                 !params.inputData.hasKeyWithValueOfType<Long>(INPUT_TO)
         ) {
             Timber.e("Cannot export data because time period is not specified")
-            return Result.failure()
+            return@coroutineScope Result.failure()
         }
 
         if (!params.inputData.hasKeyWithValueOfType<String>(INPUT_OUTPUT_URI)) {
             Timber.e("Cannot export data because output URI is not specified")
-            return Result.failure()
+            return@coroutineScope Result.failure()
         }
 
         setForeground(getForegroundInfo())
@@ -89,16 +95,22 @@ class CsvExportWorker(appContext: Context, private val params: WorkerParameters)
         val from = Instant.ofEpochMilli(params.inputData.getLong(INPUT_FROM, 0))
         val to = Instant.ofEpochMilli(params.inputData.getLong(INPUT_TO, 0))
 
-        val time = measureTime {
-            csvExporter.exportToFile(uri, from, to) { rowsWritten, totalRows ->
+        val progressChannel = Channel<Float>()
+
+        launch {
+            progressChannel.receiveAsFlow().sample(0.5.seconds).collect { progress ->
                 if (notificationManager.areNotificationsEnabled()) {
                     notificationManager.notify(
                         DATA_EXPORT_NOTIFICATION_ID,
-                        createNotification(
-                            ((rowsWritten.toFloat() / totalRows) * MAX_PROGRESS).roundToInt()
-                        ),
+                        createNotification(progress.roundToInt()),
                     )
                 }
+            }
+        }
+
+        val time = measureTime {
+            csvExporter.exportToFile(uri, from, to) { rowsWritten, totalRows ->
+                progressChannel.trySend(((rowsWritten.toFloat() / totalRows) * MAX_PROGRESS))
             }
         }
 
@@ -111,7 +123,7 @@ class CsvExportWorker(appContext: Context, private val params: WorkerParameters)
             }"
         )
 
-        return Result.success()
+        return@coroutineScope Result.success()
     }
 
     /** Exports data to the specified URI (content://) */
