@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prefer_fused_location_title">Preferya provier kesunys GPS</string>
-    <string name="prefer_fused_location_description">Provier kesunys GPS gallos kesunya data a-dhia devedhyansow anGPS dhe determya an tyller</string>
-    <string name="fused_location_no_gps_warning">Devis kavos degemerer GPS vyth</string>
-    <string name="autoscan_when_moving">Arhwilyansow awtomatek ha ow gwaya</string>
-    <string name="autoscan_failed_to_enable_title">Fyllys dhe gallosegi arhwilyansow awtomatek</string>
-    <string name="autoscan_failed_to_enable_description">Arhwilyansow awtomatek gul devnydh a awsonvos aktivita Gonisyow Google Play, may ny bos kavadow yn dha devis</string>
-    <string name="permission_rationale_background_location_autoscan">Ow dalleth awtomatek arhwilyansow pan an app yw ny byw res gront dhe GPS kilva</string>
-    <string name="permission_rationale_activity_recognition">Ow dalleth awtomatek arhwilansyow res hedhas dhe aktivita a-lemmyn</string>
+    <string name="prefer_fused_location_description">Provier kesunys GPS a yll kesunya data dhyworth devedhyansow anGPS rag determya an tyller</string>
+    <string name="fused_location_no_gps_warning">Nyns eus degemerell GPS vyth dhe\'n devis</string>
+    <string name="autoscan_when_moving">Arhwilyansow awtomatek hag ow kwaya</string>
+    <string name="autoscan_failed_to_enable_title">Ny yllir gallosegi arhwilyansow awtomatek</string>
+    <string name="autoscan_failed_to_enable_description">Arhwilyansow awtomatek a dhevnydh awsonvos aktivita Gonisyow Google Play, may ny usi kavadow martesen war agas devis</string>
+    <string name="permission_rationale_background_location_autoscan">Dalleth arhwilyansow yn awtomatek mar nyns usi an app byw a rekwir kummyas rag GPS yn kilva</string>
+    <string name="permission_rationale_activity_recognition">Dalleth arhwilansyow yn awtomatek a rekwir hedhas dhe aktivita a-lemmyn</string>
 </resources>
