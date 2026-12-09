@@ -55,7 +55,7 @@ fun SuggestedServicesDialog(onServiceSelected: (SuggestedService?) -> Unit) {
 
     var expanded by rememberSaveable { mutableStateOf(false) }
 
-    val selectedService = rememberSaveable { mutableIntStateOf(0) }
+    var selectedServiceIndex by rememberSaveable { mutableIntStateOf(0) }
 
     BasicAlertDialog(onDismissRequest = { onServiceSelected(null) }) {
         Surface(
@@ -75,14 +75,14 @@ fun SuggestedServicesDialog(onServiceSelected: (SuggestedService?) -> Unit) {
                     LoadingIndicator()
                 }
 
-                suggestedServices?.let {
+                suggestedServices?.let { services ->
                     Column(modifier = Modifier.fillMaxWidth().wrapContentHeight()) {
                         ExposedDropdownMenuBox(
                             expanded = expanded,
                             onExpandedChange = { expanded = it },
                         ) {
                             TextField(
-                                value = it[selectedService.intValue].name,
+                                value = services[selectedServiceIndex].name,
                                 onValueChange = {},
                                 readOnly = true,
                                 trailingIcon = {
@@ -98,11 +98,11 @@ fun SuggestedServicesDialog(onServiceSelected: (SuggestedService?) -> Unit) {
                                 expanded = expanded,
                                 onDismissRequest = { expanded = false },
                             ) {
-                                it.forEachIndexed { index, suggestedService ->
+                                services.forEachIndexed { index, suggestedService ->
                                     DropdownMenuItem(
                                         text = { Text(text = suggestedService.name) },
                                         onClick = {
-                                            selectedService.intValue = index
+                                            selectedServiceIndex = index
                                             expanded = false
                                         },
                                     )
@@ -112,7 +112,7 @@ fun SuggestedServicesDialog(onServiceSelected: (SuggestedService?) -> Unit) {
 
                         Spacer(modifier = Modifier.height(12.dp))
 
-                        SuggestedServiceDetails(service = it[selectedService.intValue])
+                        SuggestedServiceDetails(service = services[selectedServiceIndex])
                     }
                 }
 
@@ -127,7 +127,9 @@ fun SuggestedServicesDialog(onServiceSelected: (SuggestedService?) -> Unit) {
 
                     TextButton(
                         onClick = {
-                            onServiceSelected(suggestedServices!![selectedService.intValue])
+                            suggestedServices?.get(selectedServiceIndex)?.let {
+                                onServiceSelected(it)
+                            }
                         }
                     ) {
                         Text(text = stringResource(id = R.string.use))

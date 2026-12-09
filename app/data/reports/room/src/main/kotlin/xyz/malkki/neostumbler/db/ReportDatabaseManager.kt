@@ -6,8 +6,8 @@ import androidx.room.RoomDatabase
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 import java.nio.file.Path
-import java.nio.file.Paths
 import java.nio.file.StandardCopyOption
+import kotlin.io.path.Path
 import kotlin.io.path.copyTo
 import kotlin.io.path.createTempFile
 import kotlin.io.path.deleteIfExists
@@ -29,13 +29,14 @@ class ReportDatabaseManager(context: Context) {
          * @param dbFile File that contains the database
          * @return true if the file contains valid report database
          */
-        // If an generic exception is caught, it's assumed that the database is not valid
+        // If a generic exception is caught, it's assumed that the database is not valid
         @Suppress("TooGenericExceptionCaught")
         internal suspend fun validateDatabase(context: Context, dbFile: Path): Boolean =
             withContext(Dispatchers.IO) {
                 val tempFile = createTempFile(context.cacheDir.toPath(), "temp", ".db")
                 var db: ReportDatabase? = null
 
+                @Suppress("ReturnFromFinally") // deleteIfExists returns a boolean
                 return@withContext try {
                     dbFile.copyTo(tempFile, StandardCopyOption.REPLACE_EXISTING)
 
@@ -79,7 +80,12 @@ class ReportDatabaseManager(context: Context) {
     suspend fun importDb(dbFile: Path) =
         withContext(Dispatchers.IO) {
             val oldDb = reportDb.value
-            val oldDbPath = Paths.get(oldDb.openHelper.writableDatabase.path!!)
+            val oldDbPath =
+                Path(
+                    requireNotNull(oldDb.openHelper.writableDatabase.path) {
+                        "Cannot import a new database when the existing database is not backed by a file"
+                    }
+                )
 
             // Close old database instance (this will also delete WAL and SHM files)
             oldDb.close()

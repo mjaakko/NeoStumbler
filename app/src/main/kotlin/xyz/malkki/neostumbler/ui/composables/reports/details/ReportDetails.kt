@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -48,6 +49,7 @@ import xyz.malkki.neostumbler.core.report.Report
 import xyz.malkki.neostumbler.core.report.ReportEmitter
 import xyz.malkki.neostumbler.extensions.roundToString
 import xyz.malkki.neostumbler.geography.LatLng
+import xyz.malkki.neostumbler.ichnaea.dto.GeolocateResponseDto
 import xyz.malkki.neostumbler.ui.composables.shared.formattedDate
 import xyz.malkki.neostumbler.ui.viewmodel.ReportDetailsViewModel
 
@@ -62,13 +64,24 @@ fun ReportDetailsDialog(
     reportId: Long,
     reportDetailsViewModel: ReportDetailsViewModel = koinViewModel { parametersOf(reportId) },
 ) {
+
+    val report by reportDetailsViewModel.report.collectAsStateWithLifecycle()
+    val estimatedLocation by
+        reportDetailsViewModel.estimatedReportLocation.collectAsStateWithLifecycle()
+
     Surface(
         modifier = Modifier.sizeIn(maxWidth = 400.dp).fillMaxWidth().wrapContentHeight(),
         shape = AlertDialogDefaults.shape,
         tonalElevation = AlertDialogDefaults.TonalElevation,
     ) {
         Column(modifier = Modifier.padding(all = 24.dp)) {
-            ReportDetails(reportDetailsViewModel = reportDetailsViewModel)
+            report?.let { ReportDetails(report = it, estimatedLocation = estimatedLocation) }
+                ?: Box(
+                    modifier = Modifier.height(400.dp).fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator()
+                }
         }
     }
 }
@@ -90,64 +103,51 @@ private fun Coordinates(latLng: LatLng) {
 }
 
 @Composable
-private fun ReportDetails(reportDetailsViewModel: ReportDetailsViewModel) {
-    val report by reportDetailsViewModel.report.collectAsStateWithLifecycle()
-    val estimatedLocation by
-        reportDetailsViewModel.estimatedReportLocation.collectAsStateWithLifecycle()
+private fun ReportDetails(report: Report, estimatedLocation: GeolocateResponseDto?) {
+    Text(text = formattedDate(report.timestamp), style = MaterialTheme.typography.titleLarge)
 
-    if (report == null) {
-        Box(
-            modifier = Modifier.height(400.dp).fillMaxWidth(),
-            contentAlignment = Alignment.Center,
-        ) {
-            CircularProgressIndicator()
-        }
-    } else {
-        Text(text = formattedDate(report!!.timestamp), style = MaterialTheme.typography.titleLarge)
+    ReportMap(
+        modifier = Modifier.padding(top = 8.dp),
+        report = report,
+        estimatedLocation = estimatedLocation,
+    )
 
-        ReportMap(
-            modifier = Modifier.padding(top = 8.dp),
-            report = report!!,
-            estimatedLocation = estimatedLocation,
-        )
+    Spacer(modifier = Modifier.height(8.dp))
 
-        Spacer(modifier = Modifier.height(8.dp))
+    Coordinates(latLng = report.position.position.latLng)
 
-        Coordinates(latLng = report!!.position.position.latLng)
+    val decimalFormat = DecimalFormat("#.#")
 
-        val decimalFormat = DecimalFormat("#.#")
+    Text(
+        text =
+            stringResource(
+                R.string.speed_metres_per_second,
+                decimalFormat.format(report.position.position.speed?.metersPerSecond ?: 0.0),
+            ),
+        style = MaterialTheme.typography.bodySmall,
+    )
 
-        Text(
-            text =
-                stringResource(
-                    R.string.speed_metres_per_second,
-                    decimalFormat.format(report!!.position.position.speed?.metersPerSecond ?: 0.0),
-                ),
-            style = MaterialTheme.typography.bodySmall,
-        )
+    Text(
+        text =
+            stringResource(
+                R.string.altitude_metres,
+                decimalFormat.format(report.position.position.altitude ?: 0.0),
+            ),
+        style = MaterialTheme.typography.bodySmall,
+    )
 
-        Text(
-            text =
-                stringResource(
-                    R.string.altitude_metres,
-                    decimalFormat.format(report!!.position.position.altitude ?: 0.0),
-                ),
-            style = MaterialTheme.typography.bodySmall,
-        )
-
-        ReportDataLists(report = report!!)
-    }
+    ReportDataLists(report = report)
 }
 
 @Composable
 private fun ReportDataLists(report: Report) {
-    val selectedTabIndex = rememberSaveable { mutableIntStateOf(WIFIS) }
+    var selectedTabIndex by rememberSaveable { mutableIntStateOf(WIFIS) }
 
-    PrimaryTabRow(selectedTabIndex = selectedTabIndex.intValue) {
+    PrimaryTabRow(selectedTabIndex = selectedTabIndex) {
         DATA_TYPES.forEach { index ->
             Tab(
-                selected = selectedTabIndex.intValue == index,
-                onClick = { selectedTabIndex.intValue = index },
+                selected = selectedTabIndex == index,
+                onClick = { selectedTabIndex = index },
                 text = {
                     Text(
                         text =
@@ -168,7 +168,7 @@ private fun ReportDataLists(report: Report) {
         }
     }
 
-    when (selectedTabIndex.intValue) {
+    when (selectedTabIndex) {
         WIFIS -> {
             if (report.wifiAccessPoints.isEmpty()) {
                 NoData()

@@ -2,6 +2,7 @@ package xyz.malkki.neostumbler.data.emitter.internal.bluetooth
 
 import android.bluetooth.le.ScanFilter
 import android.os.ParcelUuid
+import java.util.Locale
 import java.util.UUID
 import xyz.malkki.neostumbler.beaconparser.BeaconLayout
 
@@ -74,27 +75,27 @@ private fun createScanFilter(
     hasIdentifiers: Boolean,
 ): ScanFilter {
     return if (serviceUuid?.serviceUuid != null) {
-        val serviceUuid =
+        val serviceDataUuid =
             ParcelUuid.fromString(
-                "0000%04X-0000-1000-8000-00805f9b34fb".format(serviceUuid.serviceUuid)
+                "0000%04X-0000-1000-8000-00805f9b34fb".format(Locale.ROOT, serviceUuid.serviceUuid)
             )
 
-        ScanFilter.Builder().setServiceData(serviceUuid, filter, mask).build()
+        ScanFilter.Builder().setServiceData(serviceDataUuid, filter, mask).build()
     } else if (serviceUuid?.serviceUuid128?.size == UUID_BYTE_LENGTH) {
-        val serviceUuid =
+        val serviceDataUuid =
             ParcelUuid(
                 UUID(
-                    serviceUuid!!.serviceUuid128!!.toLong(),
-                    serviceUuid!!.serviceUuid128!!.toLong(start = UUID_BYTE_LENGTH / 2),
+                    serviceUuid.serviceUuid128!!.toLong(),
+                    serviceUuid.serviceUuid128!!.toLong(start = UUID_BYTE_LENGTH / 2),
                 )
             )
 
         if (hasIdentifiers) {
-            ScanFilter.Builder().setServiceData(serviceUuid, filter, mask).build()
+            ScanFilter.Builder().setServiceData(serviceDataUuid, filter, mask).build()
         } else {
             ScanFilter.Builder()
                 .setServiceUuid(
-                    serviceUuid,
+                    serviceDataUuid,
                     ParcelUuid.fromString("FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"),
                 )
                 .build()

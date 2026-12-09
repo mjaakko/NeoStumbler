@@ -29,7 +29,7 @@ class MultiSubscriptionPassiveCellInfoSource(
             ]
     )
     override fun getCellTowers(): List<EmitterObservation<CellTower, String>> {
-        val activeSubscriptions = subscriptionManager.activeSubscriptionInfoList ?: emptyList()
+        val activeSubscriptions = subscriptionManager.activeSubscriptionInfoList.orEmpty()
 
         return activeSubscriptions
             .flatMap {

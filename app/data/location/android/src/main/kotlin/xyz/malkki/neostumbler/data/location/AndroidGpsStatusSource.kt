@@ -9,6 +9,7 @@ import androidx.core.content.getSystemService
 import androidx.core.location.LocationManagerCompat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import xyz.malkki.neostumbler.broadcastreceiverflow.broadcastReceiverFlow
@@ -17,10 +18,14 @@ import xyz.malkki.neostumbler.data.location.internal.getGnssStatusFlow
 class AndroidGpsStatusSource(context: Context) : GpsStatusSource {
     private val appContext = context.applicationContext
 
-    private val locationManager = appContext.getSystemService<LocationManager>()!!
+    private val locationManager = appContext.getSystemService<LocationManager>()
 
     @RequiresPermission(Manifest.permission.ACCESS_FINE_LOCATION)
     override fun getGpsStatusFlow(): Flow<GpsStatus?> {
+        if (locationManager == null) {
+            return emptyFlow()
+        }
+
         return locationManager.getGnssStatusFlow().map { maybeStatus ->
             maybeStatus?.let { status ->
                 val usedInFixCount =
@@ -44,7 +49,8 @@ class AndroidGpsStatusSource(context: Context) : GpsStatusSource {
             .map {}
             .onStart { emit(Unit) }
             .map {
-                LocationManagerCompat.hasProvider(locationManager, LocationManager.GPS_PROVIDER)
+                locationManager != null &&
+                    LocationManagerCompat.hasProvider(locationManager, LocationManager.GPS_PROVIDER)
             }
             .distinctUntilChanged()
     }

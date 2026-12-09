@@ -34,9 +34,9 @@ suspend fun createReports(
 
     return positions
         .map { position ->
-            val cellTowersForPosition = cellTowersByPosition[position] ?: emptyList()
-            val wifiAccessPointsForPosition = wifiAccessPointsByPosition[position] ?: emptyList()
-            val bluetoothBeaconsForPosition = bluetoothBeaconsByPosition[position] ?: emptyList()
+            val cellTowersForPosition = cellTowersByPosition[position].orEmpty()
+            val wifiAccessPointsForPosition = wifiAccessPointsByPosition[position].orEmpty()
+            val bluetoothBeaconsForPosition = bluetoothBeaconsByPosition[position].orEmpty()
 
             ReportData(
                 position = position,

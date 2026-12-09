@@ -32,7 +32,7 @@ internal class PassiveBluetoothScanReceiver : CoroutineBroadcastReceiver() {
         }
 
         fun getPendingIntent(context: Context): PendingIntent {
-            return getPendingIntent(context, PendingIntent.FLAG_UPDATE_CURRENT)!!
+            return requireNotNull(getPendingIntent(context, PendingIntent.FLAG_UPDATE_CURRENT))
         }
 
         fun isEnabled(context: Context): Boolean {

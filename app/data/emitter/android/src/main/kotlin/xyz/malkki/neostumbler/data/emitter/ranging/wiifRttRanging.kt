@@ -47,17 +47,18 @@ internal suspend fun WifiRttManager.rangeDistances(
     }
 
     return withTimeoutOrNull(RTT_RANGING_TIMEOUT) {
-        try {
-            val rangingRequest =
-                RangingRequest.Builder().addAccessPoints(rangingCapableAccessPoints).build()
+            try {
+                val rangingRequest =
+                    RangingRequest.Builder().addAccessPoints(rangingCapableAccessPoints).build()
 
-            doRanging(rangingRequest)
-        } catch (e: WifiRttException) {
-            Timber.w(e, "Wi-Fi RTT ranging failed: %d", e.errorCode)
+                doRanging(rangingRequest)
+            } catch (e: WifiRttException) {
+                Timber.w(e, "Wi-Fi RTT ranging failed: %d", e.errorCode)
 
-            emptyList()
+                emptyList()
+            }
         }
-    } ?: emptyList()
+        .orEmpty()
 }
 
 internal fun Collection<ScanResult>.getRttRangingCapableAccessPoints(

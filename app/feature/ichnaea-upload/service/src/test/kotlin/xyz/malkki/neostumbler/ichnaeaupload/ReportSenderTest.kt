@@ -23,7 +23,7 @@ import xyz.malkki.neostumbler.data.settings.Settings
 import xyz.malkki.neostumbler.ichnaea.Geosubmit
 
 class ReportSenderTest {
-    private val reportTimestamp = Instant.now()!!
+    private val reportTimestamp: Instant = Instant.now()
 
     private lateinit var geosubmit: Geosubmit
     private lateinit var reportSender: ReportSender
@@ -53,11 +53,11 @@ class ReportSenderTest {
                     listOf(reports.shuffled(), emptyList())
 
                 on { getReportIdsForTimerange(any(), any()) } doReturnConsecutively
-                    listOf(reports.map { it.id }, emptyList())
+                    listOf(reports.map { report -> report.id }, emptyList())
 
                 on { getReportsByIds(any()) } doAnswer
-                    {
-                        val ids = it.arguments[0] as List<Long>
+                    { invocation ->
+                        val ids = invocation.arguments[0] as List<Long>
 
                         reports.filter { report -> report.id in ids }
                     }

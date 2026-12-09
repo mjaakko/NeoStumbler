@@ -127,7 +127,7 @@ private fun ReportWithData.toReport(): Report {
         wifiAccessPoints =
             wifiAccessPointEntities.map {
                 ReportEmitter(
-                    id = it.id!!,
+                    id = it.id,
                     emitter = it.toWifiAccessPoint(),
                     age = it.age.milliseconds,
                     estimatedDistance = it.estimatedDistanceEmbeddable?.toDomain(),

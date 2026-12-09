@@ -42,8 +42,8 @@ class AndroidGeocoder(
                 return SystemClock.elapsedRealtime()
             }
         },
-    geocoderFactory: (Context, Locale) -> android.location.Geocoder = { context, locale ->
-        android.location.Geocoder(context, locale)
+    geocoderFactory: (Context, Locale) -> android.location.Geocoder = { ctx, locale ->
+        android.location.Geocoder(ctx, locale)
     },
 ) : Geocoder {
     private val semaphore = Semaphore(MAX_CONCURRENT_REQUESTS)

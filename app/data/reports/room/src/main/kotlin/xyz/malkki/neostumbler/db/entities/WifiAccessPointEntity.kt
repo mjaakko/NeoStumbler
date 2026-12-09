@@ -23,7 +23,7 @@ import xyz.malkki.neostumbler.db.entities.embeddables.EstimatedDistanceEmbeddabl
         ]
 )
 internal data class WifiAccessPointEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long?,
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val macAddress: String,
     val radioType: String?,
     val age: Long,
@@ -44,7 +44,7 @@ internal data class WifiAccessPointEntity(
             val age = reportTimestamp - timestamp
 
             return WifiAccessPointEntity(
-                id = null,
+                id = 0,
                 macAddress = wifiAccessPoint.macAddress.value,
                 radioType = wifiAccessPoint.radioType?.to802String(),
                 age = age,

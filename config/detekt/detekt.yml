@@ -482,6 +482,7 @@ potential-bugs:
     ignoreFunctionCall: [ ]
   ImplicitDefaultLocale:
     active: true
+    ignoreAnnotated: [ 'Composable' ]
   ImplicitUnitReturnType:
     active: false
     ignoreAnnotated: [ 'Test' ]

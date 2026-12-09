@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
@@ -67,8 +68,8 @@ class WifiManagerActiveWifiAccessPointSource(
     private val timeSource: () -> Long = SystemClock::elapsedRealtime,
 ) : ActiveWifiAccessPointSource {
     private val appContext = context.applicationContext
-    private val wifiManager = appContext.getSystemService<WifiManager>()!!
-    private val wifiRttManager: WifiRttManager? = appContext.getSystemService<WifiRttManager>()
+    private val wifiManager = appContext.getSystemService<WifiManager>()
+    private val wifiRttManager = appContext.getSystemService<WifiRttManager>()
 
     @RequiresPermission(
         allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_WIFI_STATE]
@@ -77,71 +78,81 @@ class WifiManagerActiveWifiAccessPointSource(
         scanThrottled: Boolean,
         scanInterval: Flow<Duration>,
         rangingMode: ActiveWifiAccessPointSource.RangingMode,
-    ): Flow<List<EmitterObservation<WifiAccessPoint, MacAddress>>> = channelFlow {
-        val rateLimiter =
-            if (scanThrottled) {
-                RateLimiter(
-                    ANDROID_WIFI_SCAN_THROTTLE_COUNT,
-                    ANDROID_WIFI_SCAN_THROTTLE_PERIOD,
-                    timeSource,
-                )
-            } else {
-                null
-            }
-
-        val minScanInterval =
-            if (scanThrottled) {
-                MIN_INTERVAL_THROTTLED
-            } else {
-                MIN_INTERVAL_UNTHROTTLED
-            }
-
-        suspend fun doWifiScan() {
-            Timber.d("Starting Wi-Fi scan")
-
-            if (rateLimiter != null) {
-                rateLimiter.doRateLimited { @Suppress("DEPRECATION") wifiManager.startScan() }
-            } else {
-                @Suppress("DEPRECATION") wifiManager.startScan()
-            }
+    ): Flow<List<EmitterObservation<WifiAccessPoint, MacAddress>>> {
+        if (wifiManager == null) {
+            return emptyFlow()
         }
 
-        launch(Dispatchers.Default) {
-            val scanInterval =
-                scanInterval
-                    .map {
-                        it.coerceIn(minimumValue = minScanInterval, maximumValue = MAX_INTERVAL)
-                    }
-                    .stateIn(this, started = SharingStarted.Eagerly, initialValue = MAX_INTERVAL)
-
-            while (true) {
-                doWifiScan()
-
-                val scannedAt = timeSource.invoke()
-                delayWithMinDuration(scannedAt, timeSource, scanInterval)
-            }
-        }
-
-        val scanResultFlow =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                getWifiScanFlowR(wifiManager)
-            } else {
-                getWifiScanFlowLegacy(appContext, wifiManager)
-            }
-
-        scanResultFlow
-            .map { scanResults ->
-                val rangingResultsByMacAddress = scanResults.getRangingResults(rangingMode)
-
-                scanResults.map { scanResult ->
-                    scanResult.toWifiAccessPoint(
-                        rangingResult =
-                            rangingResultsByMacAddress[
-                                android.net.MacAddress.fromString(scanResult.BSSID)]
+        return channelFlow {
+            val rateLimiter =
+                if (scanThrottled) {
+                    RateLimiter(
+                        ANDROID_WIFI_SCAN_THROTTLE_COUNT,
+                        ANDROID_WIFI_SCAN_THROTTLE_PERIOD,
+                        timeSource,
                     )
+                } else {
+                    null
+                }
+
+            val minScanInterval =
+                if (scanThrottled) {
+                    MIN_INTERVAL_THROTTLED
+                } else {
+                    MIN_INTERVAL_UNTHROTTLED
+                }
+
+            suspend fun doWifiScan() {
+                Timber.d("Starting Wi-Fi scan")
+
+                if (rateLimiter != null) {
+                    rateLimiter.doRateLimited { @Suppress("DEPRECATION") wifiManager.startScan() }
+                } else {
+                    @Suppress("DEPRECATION") wifiManager.startScan()
                 }
             }
-            .collect(::send)
+
+            launch(Dispatchers.Default) {
+                val scanInterval =
+                    scanInterval
+                        .map {
+                            it.coerceIn(minimumValue = minScanInterval, maximumValue = MAX_INTERVAL)
+                        }
+                        .stateIn(
+                            this,
+                            started = SharingStarted.Eagerly,
+                            initialValue = MAX_INTERVAL,
+                        )
+
+                while (true) {
+                    doWifiScan()
+
+                    val scannedAt = timeSource.invoke()
+                    delayWithMinDuration(scannedAt, timeSource, scanInterval)
+                }
+            }
+
+            val scanResultFlow =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    getWifiScanFlowR(wifiManager)
+                } else {
+                    getWifiScanFlowLegacy(appContext, wifiManager)
+                }
+
+            scanResultFlow
+                .map { scanResults ->
+                    val rangingResultsByMacAddress = scanResults.getRangingResults(rangingMode)
+
+                    scanResults.map { scanResult ->
+                        scanResult.toWifiAccessPoint(
+                            rangingResult =
+                                rangingResultsByMacAddress[
+                                    android.net.MacAddress.fromString(scanResult.BSSID)]
+                        )
+                    }
+                }
+                .collect(::send)
+        }
     }
 
     private suspend fun List<ScanResult>.getRangingResults(

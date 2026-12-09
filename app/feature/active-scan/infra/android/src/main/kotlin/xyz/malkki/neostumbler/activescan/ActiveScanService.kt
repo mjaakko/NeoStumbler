@@ -196,8 +196,9 @@ class ActiveScanService : CoroutineService() {
             /* Can't catch the specific exception as it's only available on Android 12+ */
             @Suppress("TooGenericExceptionCaught") ex: Exception) {
             if (
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                    ex is ForegroundServiceStartNotAllowedException || ex is SecurityException
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    @Suppress("InstanceOfCheckForException") ex is
+                        ForegroundServiceStartNotAllowedException || ex is SecurityException
             ) {
                 Timber.e(ex, "Failed to start scanner service")
                 scanStartErrorHandler.handleScanStartFailed(ex)

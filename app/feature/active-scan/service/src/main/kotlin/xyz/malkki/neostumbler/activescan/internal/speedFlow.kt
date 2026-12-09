@@ -17,16 +17,19 @@ private const val B = 1 - A
 
 internal fun Flow<PositionObservation>.toSmoothenedSpeedFlow(): Flow<Speed> {
     return pairwise().map { (prevLocation, currentLocation) ->
-        if (currentLocation.position.speed != null) {
+        val currentSpeed = currentLocation.position.speed
+        val prevSpeed = prevLocation.position.speed
+
+        if (currentSpeed != null) {
             // Smoothen the speed value by using data from two consecutive locations
             if (
-                prevLocation.position.speed != null &&
+                prevSpeed != null &&
                     abs(prevLocation.timestamp - currentLocation.timestamp).milliseconds <=
                         LOCATION_MAX_AGE_DIFF
             ) {
-                prevLocation.position.speed!! * A + currentLocation.position.speed!! * B
+                prevSpeed * A + currentSpeed * B
             } else {
-                currentLocation.position.speed!!
+                currentSpeed
             }
         } else {
             Speed(0.0)

@@ -23,6 +23,7 @@ class CronetWithOkHttpFallbackCallFactoryProvider(context: Context) : HttpCallFa
     @OptIn(DelicateCoroutinesApi::class)
     private val deferredCallFactory: Deferred<Call.Factory> =
         GlobalScope.async(Dispatchers.IO, start = CoroutineStart.LAZY) {
+            @Suppress("TooGenericExceptionCaught")
             try {
                 CronetProviderInstaller.installProvider(appContext).await()
             } catch (ex: Exception) {

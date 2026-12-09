@@ -8,7 +8,7 @@ import xyz.malkki.neostumbler.ichnaea.IchnaeaParams
 import xyz.malkki.neostumbler.network.HttpCallFactoryProvider
 
 class IchnaeaClientProvider(
-    private val httpClientProvider: HttpCallFactoryProvider,
+    httpClientProvider: HttpCallFactoryProvider,
     private val settings: Settings,
 ) {
     val ichnaeaParams: Flow<IchnaeaParams?> =
@@ -41,14 +41,16 @@ class IchnaeaClientProvider(
     suspend fun setIchnaeaParams(ichnaeaParams: IchnaeaParams) {
         settings.edit {
             setString(IchnaeaPreferenceKeys.GEOSUBMIT_ENDPOINT, ichnaeaParams.baseUrl)
-            setString(IchnaeaPreferenceKeys.GEOLOCATE_PATH, ichnaeaParams.submissionPath)
-            if (ichnaeaParams.locatePath != null) {
-                setString(IchnaeaPreferenceKeys.GEOLOCATE_PATH, ichnaeaParams.locatePath!!)
+            setString(IchnaeaPreferenceKeys.GEOSUBMIT_PATH, ichnaeaParams.submissionPath)
+            val locatePath = ichnaeaParams.locatePath
+            if (locatePath != null) {
+                setString(IchnaeaPreferenceKeys.GEOLOCATE_PATH, locatePath)
             } else {
                 removeString(IchnaeaPreferenceKeys.GEOLOCATE_PATH)
             }
-            if (ichnaeaParams.apiKey != null) {
-                setString(IchnaeaPreferenceKeys.GEOSUBMIT_API_KEY, ichnaeaParams.apiKey!!)
+            val apiKey = ichnaeaParams.apiKey
+            if (apiKey != null) {
+                setString(IchnaeaPreferenceKeys.GEOSUBMIT_API_KEY, apiKey)
             } else {
                 removeString(IchnaeaPreferenceKeys.GEOSUBMIT_API_KEY)
             }
