@@ -344,8 +344,11 @@ dependencies {
     implementation(project(":app:data:movement:location-based"))
 
     implementation(project(":app:feature:export:infra:android"))
+    implementation(project(":app:feature:export:service"))
     implementation(project(":app:feature:ichnaea-upload:infra:android"))
+    implementation(project(":app:feature:ichnaea-upload:service"))
     implementation(project(":app:feature:active-scan:infra:android"))
+    implementation(project(":app:feature:active-scan:service"))
 
     implementation(platform(libs.koinBom))
     implementation(libs.koinCore)
@@ -379,7 +382,7 @@ dependencies {
     implementation(libs.androidx.composeUiToolingPreview)
 
     debugImplementation(libs.androidx.composeUiTooling)
-    debugImplementation(libs.androidx.composeUiTestManifest)
+    debugRuntimeOnly(libs.androidx.composeUiTestManifest)
 
     implementation(libs.androidx.composeMaterial3)
     implementation(libs.androidx.composeMaterial3AdaptiveNavigationSuite)
@@ -389,12 +392,11 @@ dependencies {
     testImplementation(libs.junit)
 
     androidTestImplementation(libs.androidx.testJunit)
-    androidTestImplementation(libs.androidx.testEspresso)
     androidTestImplementation(libs.androidx.testRules)
 
     implementation(platform(libs.kotlinx.coroutinesBom))
     implementation(libs.kotlinx.coroutinesCore)
-    implementation(libs.kotlinx.coroutinesAndroid)
+    runtimeOnly(libs.kotlinx.coroutinesAndroid)
     "fullImplementation"(libs.kotlinx.coroutinesPlayServices)
 
     testImplementation(libs.kotlinx.coroutinesTest)
@@ -404,7 +406,7 @@ dependencies {
 
     implementation(libs.androidx.datastore.preferences)
 
-    implementation(libs.bundles.androidxWork)
+    implementation(libs.androidx.work)
 
     implementation(libs.timber)
 
@@ -419,8 +421,6 @@ dependencies {
     implementation(libs.mapLibre)
 
     implementation(libs.geohex)
-
-    implementation(libs.fastcsv)
 
     implementation(libs.bundles.vico)
 
@@ -447,5 +447,22 @@ configurations.configureEach {
     resolutionStrategy {
         force("androidx.concurrent:concurrent-futures:1.3.0")
         force("androidx.concurrent:concurrent-futures-ktx:1.3.0")
+    }
+}
+
+dependencyAnalysis {
+    issues {
+        onIncorrectConfiguration {
+            /**
+             * These dependencies are only used in the gplay variant. DAGP doesn't seem to detect
+             * them correctly and wants to move them to the 'fullGplayDebugImplementation'
+             * configuration
+             */
+            exclude(
+                libs.multiplatformMarkdownRendererAndroid,
+                libs.play.review,
+                libs.play.reviewKtx,
+            )
+        }
     }
 }

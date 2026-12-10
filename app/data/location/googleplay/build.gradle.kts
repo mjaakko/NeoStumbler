@@ -8,9 +8,6 @@ dependencies {
     implementation(project(":libs:executors"))
     implementation(project(":app:core:domain:mapper:android-location"))
 
-    implementation(libs.androidx.core)
-    implementation(libs.timber)
-
     implementation(libs.playservices.location)
 
     implementation(platform(libs.kotlinx.coroutinesBom))

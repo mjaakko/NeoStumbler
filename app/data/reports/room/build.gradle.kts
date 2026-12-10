@@ -13,10 +13,10 @@ android {
 dependencies {
     api(project(":app:data:reports:api"))
 
-    implementation(libs.androidx.roomRuntime)
+    api(libs.androidx.roomRuntime)
     annotationProcessor(libs.androidx.roomCompiler)
     ksp(libs.androidx.roomCompiler)
-    implementation(libs.androidx.roomKtx)
+    implementation(libs.androidx.room)
     implementation(libs.androidx.roomPaging)
     androidTestImplementation(libs.androidx.roomTesting)
 
@@ -24,7 +24,6 @@ dependencies {
     implementation(libs.timber)
 
     androidTestImplementation(libs.androidx.testJunit)
-    androidTestImplementation(libs.androidx.testEspresso)
 
     androidTestImplementation(platform(libs.kotlinx.coroutinesBom))
     androidTestImplementation(libs.kotlinx.coroutinesTest)

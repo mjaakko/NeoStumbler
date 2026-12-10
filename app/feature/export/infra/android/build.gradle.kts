@@ -4,14 +4,14 @@ android { namespace = "xyz.malkki.neostumbler.export" }
 
 dependencies {
     api(project(":app:feature:export:infra:api"))
-    api(project(":app:feature:export:service"))
+    implementation(project(":app:feature:export:service"))
 
-    api(libs.bundles.androidxWork)
+    api(libs.androidx.work)
 
     implementation(libs.androidx.core)
 
-    implementation(platform(libs.koinBom))
-    implementation(libs.koinCore)
+    api(platform(libs.koinBom))
+    api(libs.koinCore)
 
     implementation(libs.timber)
 }

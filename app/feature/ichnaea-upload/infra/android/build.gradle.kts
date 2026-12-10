@@ -4,18 +4,18 @@ android { namespace = "xyz.malkki.neostumbler.ichnaeaupload" }
 
 dependencies {
     api(project(":app:feature:ichnaea-upload:infra:api"))
-    api(project(":app:feature:ichnaea-upload:service"))
 
+    implementation(project(":app:feature:ichnaea-upload:service"))
     implementation(project(":app:data:settings:api"))
     implementation(project(":app:data:reports:api"))
     implementation(project(":app:core:network"))
 
-    api(libs.bundles.androidxWork)
+    api(libs.androidx.work)
 
     implementation(libs.androidx.core)
 
-    implementation(platform(libs.koinBom))
-    implementation(libs.koinCore)
+    api(platform(libs.koinBom))
+    api(libs.koinCore)
 
     implementation(libs.timber)
 }

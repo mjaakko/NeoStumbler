@@ -34,7 +34,6 @@ dependencies {
 
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.androidx.testJunit)
-    androidTestImplementation(libs.androidx.testEspresso)
 
     androidTestImplementation(platform(libs.kotlinx.coroutinesBom))
     androidTestImplementation(libs.kotlinx.coroutinesTest)

@@ -6,8 +6,8 @@ import constants.JvmVersion
 import constants.ManagedDevices.pixel6
 
 plugins {
-    id("convention.kotlin")
     id("com.android.library")
+    id("convention.kotlin")
 }
 
 android {
