@@ -11,6 +11,8 @@ dependencies {
 
     implementation(libs.plugins.detekt.asLibraryDependency)
 
+    implementation(libs.plugins.dependency.analysis.asLibraryDependency)
+
     // Override Kotlin version from Android Gradle Plugin
     implementation(libs.kotlin.gradle.plugin)
 

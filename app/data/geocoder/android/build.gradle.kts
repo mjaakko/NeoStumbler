@@ -5,7 +5,8 @@ android { namespace = "xyz.malkki.neostumbler.geocoder.android" }
 dependencies {
     api(project(":app:data:geocoder:api"))
 
-    implementation(project(":libs:executors"))
+    implementation(platform(libs.kotlinx.coroutinesBom))
+    implementation(libs.kotlinx.coroutinesCore)
 
     testImplementation(libs.junit)
     testImplementation(libs.mockitoKotlin)

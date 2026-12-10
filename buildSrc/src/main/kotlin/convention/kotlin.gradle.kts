@@ -1,5 +1,6 @@
 package convention
 
+import com.autonomousapps.DependencyAnalysisSubExtension
 import constants.JvmVersion
 import dev.detekt.gradle.Detekt
 import kotlin.math.roundToInt
@@ -10,6 +11,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 plugins {
     id("com.ncorti.ktfmt.gradle")
     id("dev.detekt")
+    id("com.autonomousapps.dependency-analysis")
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -73,4 +75,22 @@ tasks.register("detektAll") {
     dependsOn(tasks.named("detektMain"), tasks.named("detektTest"))
 }
 
-ktfmt { kotlinLangStyle() }
+ktfmt {
+    kotlinLangStyle()
+}
+
+extensions.getByType(DependencyAnalysisSubExtension::class).apply {
+    issues {
+        onAny {
+            severity("fail")
+        }
+
+        onUsedTransitiveDependencies {
+            severity("ignore")
+        }
+
+        onDuplicateClassWarnings {
+            severity("ignore")
+        }
+    }
+}
