@@ -78,9 +78,9 @@ class MapViewModel(
     application: Application,
     settings: Settings,
     mapSettingsManager: MapSettingsManager,
-    private val httpClientProvider: HttpCallFactoryProvider,
-    private val reportProvider: ReportProvider,
-    private val locationSourceProvider: LocationSourceProvider,
+    httpClientProvider: HttpCallFactoryProvider,
+    reportProvider: ReportProvider,
+    locationSourceProvider: LocationSourceProvider,
 ) : AndroidViewModel(application) {
     val mapThemeOverride =
         mapSettingsManager.mapThemeOverride.stateIn(

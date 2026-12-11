@@ -32,8 +32,7 @@ private const val GEOHEX_RESOLUTION = 10
  */
 private val GEOCODE_TIMEOUT = 20.seconds
 
-class CachedGeocoder(private val coroutineScope: CoroutineScope, private val geocoder: Geocoder) :
-    Geocoder {
+class CachedGeocoder(coroutineScope: CoroutineScope, geocoder: Geocoder) : Geocoder {
     private val mutex = Mutex()
 
     private val cache =

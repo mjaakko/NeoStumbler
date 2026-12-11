@@ -73,7 +73,7 @@ fun MLSWarningDialog(
                 addLink(
                     url =
                         LinkAnnotation.Url(
-                            defaultServiceParams.value?.termsOfUse ?: "",
+                            defaultServiceParams.value?.termsOfUse.orEmpty(),
                             linkInteractionListener = CustomTabsLinkInteractionListener(context),
                         ),
                     start = spannedString.getSpanStart(privacyPolicyLink),
@@ -96,27 +96,28 @@ fun MLSWarningDialog(
                 TextButton(
                     enabled = defaultServiceParams.value != null,
                     onClick = {
-                        coroutineScope.launch {
-                            val (baseUrl, submitPath, locatePath) =
-                                defaultServiceParams.value!!.endpoint
+                        defaultServiceParams.value?.let { endpoint ->
+                            coroutineScope.launch {
+                                val (baseUrl, submitPath, locatePath) = endpoint.endpoint
 
-                            ichnaeaClientProvider.setIchnaeaParams(
-                                IchnaeaParams(
-                                    baseUrl = baseUrl,
-                                    submissionPath = submitPath,
-                                    locatePath = locatePath,
-                                    apiKey = null,
+                                ichnaeaClientProvider.setIchnaeaParams(
+                                    IchnaeaParams(
+                                        baseUrl = baseUrl,
+                                        submissionPath = submitPath,
+                                        locatePath = locatePath,
+                                        apiKey = null,
+                                    )
                                 )
-                            )
 
-                            settings.edit {
-                                setString(
-                                    PreferenceKeys.COVERAGE_TILE_JSON_URL,
-                                    defaultServiceParams.value!!.coverageTileJsonUrl,
-                                )
+                                settings.edit {
+                                    setString(
+                                        PreferenceKeys.COVERAGE_TILE_JSON_URL,
+                                        endpoint.coverageTileJsonUrl,
+                                    )
+                                }
+
+                                oneTimeActionHelper.markActionShown(MLS_WARNING)
                             }
-
-                            oneTimeActionHelper.markActionShown(MLS_WARNING)
                         }
                     },
                 ) {

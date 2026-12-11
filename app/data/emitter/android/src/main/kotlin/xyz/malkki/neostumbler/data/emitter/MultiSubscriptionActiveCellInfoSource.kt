@@ -30,8 +30,9 @@ class MultiSubscriptionActiveCellInfoSource(context: Context) : ActiveCellInfoSo
             return emptyFlow()
         }
 
-        val subscriptionManager = appContext.getSystemService<SubscriptionManager>()!!
-        val telephonyManager = appContext.getSystemService<TelephonyManager>()!!
+        val subscriptionManager =
+            appContext.getSystemService<SubscriptionManager>() ?: return emptyFlow()
+        val telephonyManager = appContext.getSystemService<TelephonyManager>() ?: return emptyFlow()
 
         @SuppressLint("MissingPermission")
         return subscriptionManager.getActiveSubscriptionIds().flatMapLatest { activeSubscriptionIds

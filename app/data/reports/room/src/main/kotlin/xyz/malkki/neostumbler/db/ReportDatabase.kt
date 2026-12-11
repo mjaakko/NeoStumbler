@@ -22,7 +22,7 @@ import xyz.malkki.neostumbler.db.migrations.RenameTablesToEntities
 import xyz.malkki.neostumbler.roomconverters.InstantConverters
 import xyz.malkki.neostumbler.roomconverters.LocalDateConverters
 
-internal const val REPORT_DB_VERSION = 11
+internal const val REPORT_DB_VERSION = 12
 
 @Database(
     exportSchema = true,
@@ -47,6 +47,7 @@ internal const val REPORT_DB_VERSION = 11
             AutoMigration(from = 8, to = 9),
             AutoMigration(from = 9, to = 10, spec = DropUnusedColumns::class),
             AutoMigration(from = 10, to = 11),
+            AutoMigration(from = 11, to = 12),
         ],
 )
 @TypeConverters(InstantConverters::class, LocalDateConverters::class)

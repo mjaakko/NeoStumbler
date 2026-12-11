@@ -32,16 +32,17 @@ class MapSettingsManager(private val settings: Settings) {
                 CustomMapTileSource.CUSTOM_URL -> {
                     MapStyleUrl(
                         styleUrl =
-                            snapshot.getString(PreferenceKeys.MAP_TILE_SOURCE_CUSTOM_URL) ?: ""
+                            snapshot.getString(PreferenceKeys.MAP_TILE_SOURCE_CUSTOM_URL).orEmpty()
                     )
                 }
 
                 CustomMapTileSource.CUSTOM_FILE -> {
                     MapStyleUrl(
                         styleUrl =
-                            snapshot.getString(PreferenceKeys.MAP_TILE_SOURCE_CUSTOM_FILE)?.let {
-                                "file:/$it"
-                            } ?: ""
+                            snapshot
+                                .getString(PreferenceKeys.MAP_TILE_SOURCE_CUSTOM_FILE)
+                                ?.let { "file:/$it" }
+                                .orEmpty()
                     )
                 }
 

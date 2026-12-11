@@ -1,6 +1,7 @@
 package xyz.malkki.neostumbler.data.emitter.internal.util
 
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -21,18 +22,19 @@ internal class RateLimiter(
     private val mutex = Mutex()
 
     private var permitsRemaining = permits
-    private var startedTimestamp: Long? = null
+    private var startedTimestamp: Long = Long.MIN_VALUE
 
     suspend fun <T> doRateLimited(block: suspend () -> T): T {
         mutex.withLock {
-            if (startedTimestamp == null) {
+            if (startedTimestamp == Long.MIN_VALUE) {
                 startedTimestamp = timeSource.invoke()
             }
 
             if (permitsRemaining-- == 0) {
                 delay(
-                    ((startedTimestamp!! + timePeriod.inWholeMilliseconds) - timeSource.invoke())
+                    ((startedTimestamp + timePeriod.inWholeMilliseconds) - timeSource.invoke())
                         .coerceAtLeast(0L)
+                        .milliseconds
                 )
                 startedTimestamp = timeSource.invoke()
                 permitsRemaining = permits - 1

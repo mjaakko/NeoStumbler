@@ -203,12 +203,13 @@ class AutoDetectingMovingWifiBluetoothFiltererTest {
 
         var notFiltered = false
 
-        @Suppress("UnusedPrivateProperty")
-        for (i in 1..1000) {
+        var i = 0
+        while (i < 1000) {
             if (filterer.postProcessReport(report2).wifiAccessPoints.isNotEmpty()) {
                 notFiltered = true
                 break
             }
+            i++
         }
 
         assertTrue(notFiltered)

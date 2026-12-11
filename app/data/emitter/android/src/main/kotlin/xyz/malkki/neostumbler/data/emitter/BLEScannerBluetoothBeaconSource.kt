@@ -99,7 +99,7 @@ class BLEScannerBluetoothBeaconSource(
             return@channelFlow
         }
 
-        val scanInterval = scanInterval.stateIn(this)
+        val scanIntervalFlow = scanInterval.stateIn(this)
 
         val scanActive = MutableStateFlow(true)
 
@@ -109,13 +109,13 @@ class BLEScannerBluetoothBeaconSource(
 
                 delay(SCAN_DURATION)
 
-                if (scanInterval.value > MIN_SLEEP_DURATION) {
+                if (scanIntervalFlow.value > MIN_SLEEP_DURATION) {
                     scanActive.value = false
 
                     delayWithMinDuration(
                         startTime = timeSource.invoke(),
                         timeSource = timeSource,
-                        durationFlow = scanInterval,
+                        durationFlow = scanIntervalFlow,
                     )
                 }
             }

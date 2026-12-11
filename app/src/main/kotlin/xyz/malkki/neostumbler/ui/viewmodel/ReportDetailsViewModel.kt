@@ -28,7 +28,7 @@ private val GEOLOCATE_RETRY_DELAY = 20.seconds
 class ReportDetailsViewModel(
     reportId: Long,
     reportProvider: ReportProvider,
-    private val ichnaeaClientProvider: IchnaeaClientProvider,
+    ichnaeaClientProvider: IchnaeaClientProvider,
 ) : ViewModel() {
     val report: StateFlow<Report?> =
         reportProvider

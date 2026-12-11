@@ -37,6 +37,6 @@ internal suspend fun Geocoder.getFromLocationSuspending(
             }
         } else {
             @Suppress("DEPRECATION")
-            return@withContext getFromLocation(latitude, longitude, maxResults) ?: emptyList()
+            return@withContext getFromLocation(latitude, longitude, maxResults).orEmpty()
         }
     }

@@ -15,6 +15,7 @@ import xyz.malkki.neostumbler.activescan.ScanState
 import xyz.malkki.neostumbler.activescan.adapter.NotificationParams
 import xyz.malkki.neostumbler.activescan.adapter.NotificationStyle
 import xyz.malkki.neostumbler.activescan.adapter.ScanNotificationAdapter
+import xyz.malkki.neostumbler.extensions.defaultLocale
 import xyz.malkki.neostumbler.extensions.getQuantityString
 import xyz.malkki.neostumbler.extensions.getTextCompat
 
@@ -35,7 +36,7 @@ class ScanNotificationCreator : ScanNotificationAdapter {
                 context.applicationContext
                     .getTextCompat(R.string.satellites_in_use)
                     .toString()
-                    .format(it.satellitesUsedInFix, it.satellitesTotal)
+                    .format(context.defaultLocale, it.satellitesUsedInFix, it.satellitesTotal)
             }
 
         return NotificationCompat.Builder(

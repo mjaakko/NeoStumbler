@@ -36,7 +36,9 @@ class SignificantMotionMovementDetector(
     private val locationSourceProvider: LocationSourceProvider,
 ) : MovementDetector {
     private val significantMotionSensor =
-        sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION)!!
+        requireNotNull(sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION)) {
+            "Device does not have a significant motion sensor!"
+        }
 
     private suspend fun waitForSignificantMotion() = suspendCancellableCoroutine { continuation ->
         val listener =

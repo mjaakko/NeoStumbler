@@ -27,7 +27,7 @@ internal fun SubscriptionManager.getActiveSubscriptionIds(): Flow<List<Int>> = c
                             override fun onSubscriptionsChanged() {
                                 val subscriptions =
                                     this@getActiveSubscriptionIds.activeSubscriptionInfoList
-                                        ?: emptyList()
+                                        .orEmpty()
 
                                 trySendBlocking(subscriptions.map { it.subscriptionId })
                             }

@@ -26,12 +26,11 @@ class BLEScannerPassiveBluetoothBeaconSource(context: Context) : PassiveBluetoot
 
     private val appContext: Context = context.applicationContext
 
-    private val bluetoothManager: BluetoothManager =
-        appContext.getSystemService<BluetoothManager>()!!
+    private val bluetoothManager = appContext.getSystemService<BluetoothManager>()
 
     @RequiresPermission(Manifest.permission.BLUETOOTH_SCAN)
     override fun enable() {
-        val adapter: BluetoothAdapter? = bluetoothManager.adapter
+        val adapter: BluetoothAdapter? = bluetoothManager?.adapter
 
         if (adapter == null || !adapter.isEnabled) {
             /**
@@ -53,7 +52,7 @@ class BLEScannerPassiveBluetoothBeaconSource(context: Context) : PassiveBluetoot
     override fun disable() {
         val pendingIntent = PassiveBluetoothScanReceiver.getPendingIntent(appContext)
 
-        bluetoothManager.adapter?.bluetoothLeScanner?.stopScan(pendingIntent)
+        bluetoothManager?.adapter?.bluetoothLeScanner?.stopScan(pendingIntent)
         pendingIntent.cancel()
     }
 

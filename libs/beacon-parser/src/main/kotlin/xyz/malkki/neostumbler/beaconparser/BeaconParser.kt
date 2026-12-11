@@ -31,9 +31,10 @@ class BeaconParser(private val beaconLayout: BeaconLayout) {
 
             if (
                 correctLength &&
+                    beaconLayout.serviceUuid != null &&
                     scanData.contentMatches(
                         serviceUuidBytes,
-                        pdu.startIndex + beaconLayout.serviceUuid!!.startOffset,
+                        pdu.startIndex + beaconLayout.serviceUuid.startOffset,
                     )
             ) {
                 scanData.contentMatches(

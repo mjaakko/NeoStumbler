@@ -1,10 +1,8 @@
 package xyz.malkki.neostumbler.data.emitter
 
 import android.Manifest
-import android.content.Context
 import android.telephony.TelephonyManager
 import androidx.annotation.RequiresPermission
-import androidx.core.content.getSystemService
 import xyz.malkki.neostumbler.core.emitter.CellTower
 import xyz.malkki.neostumbler.core.emitter.CellTower.Companion.fillMissingData
 import xyz.malkki.neostumbler.core.observation.EmitterObservation
@@ -12,8 +10,6 @@ import xyz.malkki.neostumbler.data.emitter.mapper.toCellTowers
 
 class TelephonyManagerPassiveCellInfoSource(private val telephonyManager: TelephonyManager) :
     PassiveCellTowerSource {
-    constructor(context: Context) : this(context.getSystemService<TelephonyManager>()!!)
-
     @RequiresPermission(
         allOf =
             [
