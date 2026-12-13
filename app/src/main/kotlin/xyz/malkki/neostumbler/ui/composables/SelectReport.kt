@@ -24,9 +24,7 @@ fun SelectReport(selectableReports: List<ReportWithTimestamp>, showReport: (Long
             items(selectableReports, key = { it.reportId }) { (reportId, timestamp) ->
                 Row(
                     modifier =
-                        Modifier.fillMaxWidth()
-                            .height(36.dp)
-                            .clickable { showReport(reportId) },
+                        Modifier.fillMaxWidth().height(36.dp).clickable { showReport(reportId) },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(text = formattedDate(timestamp))

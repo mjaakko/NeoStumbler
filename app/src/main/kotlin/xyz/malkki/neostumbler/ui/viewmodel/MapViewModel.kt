@@ -28,6 +28,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
@@ -35,7 +36,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.geohex.geohex4j.GeoHex
 import org.maplibre.geojson.Feature
 import org.maplibre.geojson.Point
@@ -72,7 +73,7 @@ private const val MAX_GEOHEX_RESOLUTION = 9
 
 private val TILEJSON_RETRY_DELAY = 30.seconds
 
-private const val LOCATION_FLOW_TIMEOUT_MILLIS = 1000L
+private val SharingStartedStrategy = SharingStarted.WhileSubscribed(5.seconds)
 
 class MapViewModel(
     application: Application,
@@ -85,7 +86,7 @@ class MapViewModel(
     val mapThemeOverride =
         mapSettingsManager.mapThemeOverride.stateIn(
             viewModelScope,
-            started = SharingStarted.Lazily,
+            started = SharingStartedStrategy,
             initialValue = OverrideMapTheme.SYSTEM,
         )
 
@@ -101,7 +102,7 @@ class MapViewModel(
                     null
                 }
             }
-            .stateIn(viewModelScope, started = SharingStarted.Lazily, initialValue = null)
+            .stateIn(viewModelScope, started = SharingStartedStrategy, initialValue = null)
 
     val coverageTileJsonLayerIds: StateFlow<List<String>> =
         coverageTileJsonUrl
@@ -121,7 +122,7 @@ class MapViewModel(
                     throw cause
                 }
             }
-            .stateIn(viewModelScope, started = SharingStarted.Lazily, initialValue = emptyList())
+            .stateIn(viewModelScope, started = SharingStartedStrategy, initialValue = emptyList())
 
     private val showMyLocation =
         MutableStateFlow(
@@ -151,7 +152,7 @@ class MapViewModel(
                     maxLongitude = maxLon,
                 )
             }
-            .stateIn(viewModelScope, started = SharingStarted.Lazily, initialValue = emptyList())
+            .stateIn(viewModelScope, started = SharingStartedStrategy, initialValue = emptyList())
 
     private val heatMapTiles =
         reportsInsideMapBounds
@@ -164,32 +165,14 @@ class MapViewModel(
             }
             .stateIn(
                 viewModelScope,
-                started = SharingStarted.Lazily,
+                started = SharingStartedStrategy,
                 initialValue = emptyObjectList(),
             )
 
     val heatMapPolygons =
         heatMapTiles
-            .mapLatest { hexagons ->
-                Array<Feature>(hexagons.size) { index ->
-                    val heatMapTile = hexagons[index]
-
-                    val geometry =
-                        Polygon.fromLngLats(
-                            listOf(
-                                heatMapTile.outline.map { (lat, lng) -> Point.fromLngLat(lng, lat) }
-                            )
-                        )
-
-                    Feature.fromGeometry(
-                        geometry,
-                        JsonObject().apply { addProperty("pct", heatMapTile.heatPct) },
-                        heatMapTile.id,
-                    )
-                }
-            }
-            .flowOn(Dispatchers.Default)
-            .shareIn(viewModelScope, started = SharingStarted.Lazily, replay = 1)
+            .mapLatest { hexagons -> withContext(Dispatchers.Default) { hexagons.mapToFeatures() } }
+            .stateIn(viewModelScope, started = SharingStartedStrategy, initialValue = emptyArray())
 
     val myLocation =
         showMyLocation
@@ -204,10 +187,7 @@ class MapViewModel(
             }
             .shareIn(
                 viewModelScope,
-                started =
-                    SharingStarted.WhileSubscribed(
-                        stopTimeoutMillis = LOCATION_FLOW_TIMEOUT_MILLIS
-                    ),
+                started = SharingStartedStrategy,
                 replay = 1,
             )
 
@@ -266,13 +246,20 @@ class MapViewModel(
     }
 
     fun onHeatmapTileClicked(id: String) {
-        val reportIds = heatMapTiles.value.firstOrNull { it.id == id }?.reportIds ?: emptyLongSet()
+        viewModelScope.launch {
+            val reportIds =
+                heatMapTiles.value.firstOrNull { it.id == id }?.reportIds ?: emptyLongSet()
 
-        _showReportDetailOptions.value =
-            reportsInsideMapBounds.value
-                .filter { it.id in reportIds }
-                .sortedByDescending { it.timestamp }
-                .map { ReportWithTimestamp(reportId = it.id, timestamp = it.timestamp) }
+            val options =
+                withContext(Dispatchers.Default) {
+                    reportsInsideMapBounds.value
+                        .filter { it.id in reportIds }
+                        .sortedByDescending { it.timestamp }
+                        .map { ReportWithTimestamp(reportId = it.id, timestamp = it.timestamp) }
+                }
+
+            _showReportDetailOptions.value = options
+        }
     }
 }
 
@@ -293,69 +280,89 @@ private const val COORDINATE_PRECISION = 0.0001f
 @Suppress("MagicNumber")
 private suspend fun List<ReportWithLocation>.calculateHeatMapTiles(
     resolution: Int
-): ObjectList<HeatMapTile> {
-    val truncatedCoords = MutableLongObjectMap<MutableLongSet>(size)
+): ObjectList<HeatMapTile> =
+    withContext(Dispatchers.Default) {
+        val truncatedCoords = MutableLongObjectMap<MutableLongSet>(size)
 
-    forEach {
-        currentCoroutineContext().ensureActive()
+        forEach {
+            currentCoroutineContext().ensureActive()
 
-        // Calculating the hexagons is relatively expensive -> truncate coordinates first to avoid
-        // unnecessary calculations
-        val lat = it.latitude.toFloat()
-        val lng = it.longitude.toFloat()
+            // Calculating the hexagons is relatively expensive -> truncate coordinates first to
+            // avoid unnecessary calculations
+            val lat = it.latitude.toFloat()
+            val lng = it.longitude.toFloat()
 
-        val truncatedLat = lat - (lat % COORDINATE_PRECISION)
-        val truncatedLng = lng - (lng % COORDINATE_PRECISION)
+            val truncatedLat = lat - (lat % COORDINATE_PRECISION)
+            val truncatedLng = lng - (lng % COORDINATE_PRECISION)
 
-        val packedCoords =
-            (truncatedLat.toRawBits().toLong() shl 32) or
-                (truncatedLng.toRawBits().toLong() and 0xFFFFFFFF)
+            val packedCoords =
+                (truncatedLat.toRawBits().toLong() shl 32) or
+                    (truncatedLng.toRawBits().toLong() and 0xFFFFFFFF)
 
-        truncatedCoords.put(
-            packedCoords,
-            truncatedCoords.getOrDefault(packedCoords, mutableLongSetOf()).apply { add(it.id) },
-        )
-    }
-
-    val reportsByHexagon = MutableScatterMap<String, MutableLongSet>()
-
-    truncatedCoords.forEach { packedCoord, reportIds ->
-        currentCoroutineContext().ensureActive()
-
-        val lat = Float.fromBits((packedCoord shr 32).toInt()).toDouble()
-        val lng = Float.fromBits((packedCoord and 0xFFFFFFFF).toInt()).toDouble()
-
-        val hexKey = GeoHex.encode(lat, lng, resolution)!!
-
-        reportsByHexagon.put(
-            hexKey,
-            reportsByHexagon.getOrDefault(hexKey, mutableLongSetOf()).apply { addAll(reportIds) },
-        )
-    }
-
-    val heatMapTiles = MutableObjectList<HeatMapTile>(reportsByHexagon.size)
-
-    reportsByHexagon.forEach { hexKey, reportIds ->
-        currentCoroutineContext().ensureActive()
-
-        val zone = GeoHex.getZoneByCode(hexKey)
-
-        heatMapTiles.add(
-            HeatMapTile(
-                id = hexKey,
-                outline = zone.hexCoords.map { coord -> LatLng(coord.lat, coord.lon) },
-                heatPct =
-                    ((reportIds.size * REPORT_SIZE) / zone.hexSize).coerceAtMost(1.0).toFloat(),
-                reportIds = reportIds,
+            truncatedCoords.put(
+                packedCoords,
+                truncatedCoords.getOrDefault(packedCoords, mutableLongSetOf()).apply { add(it.id) },
             )
-        )
-    }
+        }
 
-    return heatMapTiles
-}
+        val reportsByHexagon = MutableScatterMap<String, MutableLongSet>()
+
+        truncatedCoords.forEach { packedCoord, reportIds ->
+            currentCoroutineContext().ensureActive()
+
+            val lat = Float.fromBits((packedCoord shr 32).toInt()).toDouble()
+            val lng = Float.fromBits((packedCoord and 0xFFFFFFFF).toInt()).toDouble()
+
+            val hexKey = GeoHex.encode(lat, lng, resolution)!!
+
+            reportsByHexagon.put(
+                hexKey,
+                reportsByHexagon.getOrDefault(hexKey, mutableLongSetOf()).apply {
+                    addAll(reportIds)
+                },
+            )
+        }
+
+        MutableObjectList<HeatMapTile>(reportsByHexagon.size).apply {
+            reportsByHexagon.forEach { hexKey, reportIds ->
+                currentCoroutineContext().ensureActive()
+
+                val zone = GeoHex.getZoneByCode(hexKey)
+
+                add(
+                    HeatMapTile(
+                        id = hexKey,
+                        outline = zone.hexCoords.map { coord -> LatLng(coord.lat, coord.lon) },
+                        heatPct =
+                            ((reportIds.size * REPORT_SIZE) / zone.hexSize)
+                                .coerceAtMost(1.0)
+                                .toFloat(),
+                        reportIds = reportIds,
+                    )
+                )
+            }
+        }
+    }
 
 @Suppress("MagicNumber")
 private fun mapZoomToGeohexResolution(mapZoom: Double): Int {
     // Convert map zoom level to a suitable geohex resolution
     return floor(mapZoom * 0.5 + 3).toInt().coerceIn(MIN_GEOHEX_RESOLUTION, MAX_GEOHEX_RESOLUTION)
+}
+
+private fun ObjectList<HeatMapTile>.mapToFeatures(): Array<Feature> {
+    return Array(size) { index ->
+        val heatMapTile = this[index]
+
+        val geometry =
+            Polygon.fromLngLats(
+                listOf(heatMapTile.outline.map { (lat, lng) -> Point.fromLngLat(lng, lat) })
+            )
+
+        Feature.fromGeometry(
+            geometry,
+            JsonObject().apply { addProperty("pct", heatMapTile.heatPct) },
+            heatMapTile.id,
+        )
+    }
 }
