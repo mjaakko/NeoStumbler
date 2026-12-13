@@ -271,6 +271,7 @@ class MapViewModel(
         _showReportDetailOptions.value =
             reportsInsideMapBounds.value
                 .filter { it.id in reportIds }
+                .sortedByDescending { it.timestamp }
                 .map { ReportWithTimestamp(reportId = it.id, timestamp = it.timestamp) }
     }
 }
