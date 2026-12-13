@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -58,6 +59,7 @@ import xyz.malkki.neostumbler.data.settings.Settings
 import xyz.malkki.neostumbler.extensions.checkMissingPermissions
 import xyz.malkki.neostumbler.geography.LatLng
 import xyz.malkki.neostumbler.network.HttpCallFactoryProvider
+import xyz.malkki.neostumbler.ui.map.MapLocationStore
 import xyz.malkki.neostumbler.ui.map.MapSettingsManager
 import xyz.malkki.neostumbler.ui.map.OverrideMapTheme
 import xyz.malkki.neostumbler.utils.getTileJsonLayerIds
@@ -82,6 +84,7 @@ class MapViewModel(
     httpClientProvider: HttpCallFactoryProvider,
     reportProvider: ReportProvider,
     locationSourceProvider: LocationSourceProvider,
+    private val mapLocationStore: MapLocationStore,
 ) : AndroidViewModel(application) {
     val mapThemeOverride =
         mapSettingsManager.mapThemeOverride.stateIn(
@@ -131,9 +134,14 @@ class MapViewModel(
                 .isEmpty()
         )
 
-    private val _mapViewport = MutableStateFlow(LatLng.ORIGIN to DEFAULT_MAP_ZOOM)
-    val mapViewport: StateFlow<Pair<LatLng, Double>>
-        get() = _mapViewport.asStateFlow()
+    val mapViewport: StateFlow<Pair<LatLng, Double>> =
+        mapLocationStore.mapViewport
+            .filterNotNull()
+            .stateIn(
+                viewModelScope,
+                started = SharingStartedStrategy,
+                initialValue = LatLng.ORIGIN to DEFAULT_MAP_ZOOM,
+            )
 
     private val mapBounds = Channel<Pair<LatLng, LatLng>>(capacity = Channel.CONFLATED)
 
@@ -196,14 +204,16 @@ class MapViewModel(
 
     init {
         viewModelScope.launch {
-            val latestReportLocation =
-                reportProvider
-                    .getLatestReportLocation()
-                    .map { report -> report?.let { LatLng(it.latitude, it.longitude) } }
-                    .first()
+            if (mapLocationStore.mapViewport.value == null) {
+                val latestReportLocation =
+                    reportProvider
+                        .getLatestReportLocation()
+                        .map { report -> report?.let { LatLng(it.latitude, it.longitude) } }
+                        .first()
 
-            if (_mapViewport.value.first.isOrigin() && latestReportLocation != null) {
-                _mapViewport.value = latestReportLocation to DEFAULT_MAP_ZOOM
+                if (latestReportLocation != null) {
+                    mapLocationStore.setMapViewport(latestReportLocation, DEFAULT_MAP_ZOOM)
+                }
             }
         }
     }
@@ -214,7 +224,7 @@ class MapViewModel(
 
     fun setMapViewport(center: LatLng, zoom: Double) {
         if (center != LatLng.ORIGIN || zoom != DEFAULT_MAP_ZOOM) {
-            this._mapViewport.value = center to zoom
+            mapLocationStore.setMapViewport(center, zoom)
         }
     }
 
