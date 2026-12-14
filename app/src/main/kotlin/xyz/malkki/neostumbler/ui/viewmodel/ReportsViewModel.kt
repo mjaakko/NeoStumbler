@@ -4,9 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -18,6 +19,8 @@ import xyz.malkki.neostumbler.utils.review.ReviewRequester
 
 private const val MIN_REPORTS_FOR_REVIEW = 1000
 
+private val SharingStartedStrategy = SharingStarted.WhileSubscribed(5.seconds)
+
 class ReportsViewModel(
     reviewRequester: ReviewRequester,
     reportProvider: ReportProvider,
@@ -26,19 +29,43 @@ class ReportsViewModel(
     val reportsTotal =
         reportProvider
             .getReportCount()
-            .stateIn(viewModelScope, started = SharingStarted.Lazily, initialValue = 0)
-    val reportsNotUploaded = reportProvider.getNotUploadedReportCount().distinctUntilChanged()
-    val lastUpload = reportProvider.getLastReportUploadTime().distinctUntilChanged()
+            .stateIn(
+                viewModelScope,
+                started = SharingStartedStrategy,
+                initialValue = 0,
+            )
+
+    val reportsNotUploaded =
+        reportProvider
+            .getNotUploadedReportCount()
+            .stateIn(
+                viewModelScope,
+                started = SharingStartedStrategy,
+                initialValue = 0,
+            )
+    val lastUpload =
+        reportProvider
+            .getLastReportUploadTime()
+            .stateIn(
+                viewModelScope,
+                started = SharingStartedStrategy,
+                initialValue = null,
+            )
 
     val reports: Flow<PagingData<ReportWithStats>> =
         reportProvider.getReportsWithStats().cachedIn(viewModelScope)
 
-    val canRequestReview: Flow<Boolean> =
+    val canRequestReview =
         if (!reviewRequester.isReviewSupported) {
-            flowOf(false)
-        } else {
-            reportsTotal.map { it >= MIN_REPORTS_FOR_REVIEW }
-        }
+                flowOf(false)
+            } else {
+                reportsTotal.map { it >= MIN_REPORTS_FOR_REVIEW }
+            }
+            .stateIn(
+                viewModelScope,
+                started = SharingStartedStrategy,
+                initialValue = false,
+            )
 
     fun deleteReport(reportId: Long) = viewModelScope.launch {
         reportRemover.deleteReport(reportId)

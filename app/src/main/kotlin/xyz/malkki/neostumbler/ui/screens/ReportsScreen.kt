@@ -166,8 +166,8 @@ private fun ScanningControllerCard(
             ForegroundScanningButton(
                 afterStop = {
                     if (canReview) {
-                        context.getActivity()?.let {
-                            coroutineScope.launch { reviewRequester.requestReview(it) }
+                        context.getActivity()?.let { activity ->
+                            coroutineScope.launch { reviewRequester.requestReview(activity) }
                         }
                     }
                 }
@@ -207,8 +207,8 @@ private fun ScanningControllerCard(
 @Composable
 private fun ReportStats(modifier: Modifier = Modifier, reportsViewModel: ReportsViewModel) {
     val reportsTotal by reportsViewModel.reportsTotal.collectAsStateWithLifecycle()
-    val reportsNotUploaded by reportsViewModel.reportsNotUploaded.collectAsStateWithLifecycle(null)
-    val reportsLastUploaded by reportsViewModel.lastUpload.collectAsStateWithLifecycle(null)
+    val reportsNotUploaded by reportsViewModel.reportsNotUploaded.collectAsStateWithLifecycle()
+    val reportsLastUploaded by reportsViewModel.lastUpload.collectAsStateWithLifecycle()
 
     val lastUploadedText =
         reportsLastUploaded?.let { formattedDate(it) }
@@ -229,8 +229,7 @@ private fun ReportStats(modifier: Modifier = Modifier, reportsViewModel: Reports
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
-                        text =
-                            stringResource(R.string.reports_not_uploaded, reportsNotUploaded ?: 0),
+                        text = stringResource(R.string.reports_not_uploaded, reportsNotUploaded),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
