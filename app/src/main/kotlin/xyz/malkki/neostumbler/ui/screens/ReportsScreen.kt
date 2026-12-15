@@ -62,16 +62,13 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
 import java.text.DecimalFormat
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import xyz.malkki.neostumbler.R
-import xyz.malkki.neostumbler.activescan.ActiveScanManager
 import xyz.malkki.neostumbler.activescan.ScanState
 import xyz.malkki.neostumbler.core.report.ReportWithStats
 import xyz.malkki.neostumbler.data.geocoder.Geocoder
-import xyz.malkki.neostumbler.data.location.GpsStatusSource
 import xyz.malkki.neostumbler.extensions.defaultLocale
 import xyz.malkki.neostumbler.extensions.getActivity
 import xyz.malkki.neostumbler.extensions.getQuantityString
@@ -125,7 +122,7 @@ fun ReportsScreen(
                 Modifier.align(Alignment.BottomCenter).padding(8.dp).onPlaced {
                     cardHeight = density.run { it.size.height.toDp() }
                 },
-            canReviewFlow = viewModel.canRequestReview,
+            viewModel = viewModel,
         )
     }
 }
@@ -133,22 +130,19 @@ fun ReportsScreen(
 @Composable
 private fun ScanningControllerCard(
     modifier: Modifier = Modifier,
-    canReviewFlow: Flow<Boolean>,
-    activeScanManager: ActiveScanManager = koinInject(),
-    gpsStatusSource: GpsStatusSource = koinInject(),
+    viewModel: ReportsViewModel,
     reviewRequester: ReviewRequester = koinInject(),
 ) {
     val context = LocalContext.current
 
     val coroutineScope = rememberCoroutineScope()
 
-    val scanState by activeScanManager.state.collectAsStateWithLifecycle()
-    val reportsCreated by activeScanManager.reportsCreated.collectAsStateWithLifecycle()
+    val scanState by viewModel.scanState.collectAsStateWithLifecycle()
+    val reportsCreated by viewModel.reportsCreated.collectAsStateWithLifecycle()
+    val gpsAvailable by viewModel.gpsAvailable.collectAsStateWithLifecycle()
+    val gpsStatus by viewModel.gpsStatus.collectAsStateWithLifecycle()
 
-    val gpsAvailable by
-        gpsStatusSource.isGpsAvailable().collectAsStateWithLifecycle(initialValue = false)
-
-    val canReview by canReviewFlow.collectAsStateWithLifecycle(initialValue = false)
+    val canReview by viewModel.canRequestReview.collectAsStateWithLifecycle()
 
     ElevatedCard(
         modifier =
@@ -198,7 +192,7 @@ private fun ScanningControllerCard(
 
             if (gpsAvailable) {
                 // Only show GPS status when the device has a GPS to avoid confusion
-                GpsStatus()
+                GpsStatus(gpsStatus = gpsStatus)
             }
         }
     }

@@ -7,12 +7,17 @@ import androidx.paging.cachedIn
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import xyz.malkki.neostumbler.activescan.ActiveScanManager
+import xyz.malkki.neostumbler.activescan.ScanState
 import xyz.malkki.neostumbler.core.report.ReportWithStats
+import xyz.malkki.neostumbler.data.location.GpsStatus
+import xyz.malkki.neostumbler.data.location.GpsStatusSource
 import xyz.malkki.neostumbler.data.reports.ReportProvider
 import xyz.malkki.neostumbler.data.reports.ReportRemover
 import xyz.malkki.neostumbler.utils.review.ReviewRequester
@@ -25,6 +30,8 @@ class ReportsViewModel(
     reviewRequester: ReviewRequester,
     reportProvider: ReportProvider,
     private val reportRemover: ReportRemover,
+    activeScanManager: ActiveScanManager,
+    gpsStatusSource: GpsStatusSource,
 ) : ViewModel() {
     val reportsTotal =
         reportProvider
@@ -50,6 +57,22 @@ class ReportsViewModel(
                 viewModelScope,
                 started = SharingStartedStrategy,
                 initialValue = null,
+            )
+
+    val scanState: StateFlow<ScanState> = activeScanManager.state
+
+    /** Number of reports created in the current scanning session */
+    val reportsCreated: StateFlow<Int> = activeScanManager.reportsCreated
+
+    val gpsStatus: StateFlow<GpsStatus?> = activeScanManager.gpsStatus
+
+    val gpsAvailable: StateFlow<Boolean> =
+        gpsStatusSource
+            .isGpsAvailable()
+            .stateIn(
+                viewModelScope,
+                started = SharingStartedStrategy,
+                initialValue = false,
             )
 
     val reports: Flow<PagingData<ReportWithStats>> =

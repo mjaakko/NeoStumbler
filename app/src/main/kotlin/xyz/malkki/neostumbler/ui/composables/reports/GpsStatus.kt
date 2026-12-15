@@ -9,7 +9,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -17,28 +16,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.text.DecimalFormat
-import org.koin.compose.koinInject
 import xyz.malkki.neostumbler.R
-import xyz.malkki.neostumbler.activescan.ActiveScanManager
+import xyz.malkki.neostumbler.data.location.GpsStatus
 import xyz.malkki.neostumbler.extensions.toLtr
 import xyz.malkki.neostumbler.ui.composables.shared.Gauge
 
 @Composable
-fun GpsStatus(activeScanManager: ActiveScanManager = koinInject()) {
+fun GpsStatus(gpsStatus: GpsStatus?) {
     val decimalFormat = DecimalFormat("#")
 
-    val gpsStats by activeScanManager.gpsStatus.collectAsStateWithLifecycle()
-
     val inUsePercentage =
-        gpsStats?.let { it.satellitesUsedInFix / it.satellitesTotal.toFloat() } ?: 0f
+        gpsStatus?.let { it.satellitesUsedInFix / it.satellitesTotal.toFloat() } ?: 0f
 
     val description =
         stringResource(
             R.string.satellites_in_use,
-            gpsStats?.satellitesUsedInFix ?: 0,
-            gpsStats?.satellitesTotal ?: 0,
+            gpsStatus?.satellitesUsedInFix ?: 0,
+            gpsStatus?.satellitesTotal ?: 0,
         )
 
     Column(
@@ -63,13 +58,13 @@ fun GpsStatus(activeScanManager: ActiveScanManager = koinInject()) {
         }
 
         val text = buildString {
-            val satellitesInUse = gpsStats?.satellitesUsedInFix?.let { decimalFormat.format(it) }
+            val satellitesInUse = gpsStatus?.satellitesUsedInFix?.let { decimalFormat.format(it) }
 
             append(satellitesInUse ?: "-")
 
             append(" / ")
 
-            val satellitesTotal = gpsStats?.satellitesTotal?.let { decimalFormat.format(it) }
+            val satellitesTotal = gpsStatus?.satellitesTotal?.let { decimalFormat.format(it) }
 
             append(satellitesTotal ?: "-")
         }
