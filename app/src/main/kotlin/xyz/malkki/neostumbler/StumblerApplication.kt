@@ -156,7 +156,7 @@ class StumblerApplication : Application() {
 
                     viewModel { StatisticsViewModel(get()) }
 
-                    viewModel { ReportsViewModel(get(), get(), get()) }
+                    viewModel { ReportsViewModel(get(), get(), get(), get(), get()) }
 
                     viewModel {
                         ReportDetailsViewModel(

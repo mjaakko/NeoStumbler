@@ -10,6 +10,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -19,16 +20,21 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import xyz.malkki.neostumbler.R
+import xyz.malkki.neostumbler.extensions.getActivity
 import xyz.malkki.neostumbler.ichnaeaupload.IchnaeaReportUploadStarter
 import xyz.malkki.neostumbler.ui.composables.reports.ToastOnReportUpload
 import xyz.malkki.neostumbler.ui.viewmodel.ReportsViewModel
+import xyz.malkki.neostumbler.utils.review.ReviewRequester
 
 @Composable
 fun ReportUploadButton(
     modifier: Modifier = Modifier,
     reportsViewModel: ReportsViewModel,
     ichnaeaReportUploadStarter: IchnaeaReportUploadStarter = koinInject(),
+    reviewRequester: ReviewRequester = koinInject(),
 ) {
+    val context = LocalContext.current
+
     val coroutineScope = rememberCoroutineScope()
 
     val uploadEnqueued by
@@ -36,7 +42,9 @@ fun ReportUploadButton(
             initialValue = true
         )
 
-    val reportsNotUploaded by reportsViewModel.reportsNotUploaded.collectAsStateWithLifecycle(0)
+    val reportsNotUploaded by reportsViewModel.reportsNotUploaded.collectAsStateWithLifecycle()
+
+    val canRequestReview by reportsViewModel.canRequestReview.collectAsStateWithLifecycle()
 
     var enqueuing by remember { mutableStateOf(false) }
 
@@ -60,6 +68,12 @@ fun ReportUploadButton(
                 delay(0.3.seconds)
 
                 enqueuing = false
+            }
+
+            if (canRequestReview) {
+                context.getActivity()?.let { activity ->
+                    coroutineScope.launch { reviewRequester.requestReview(activity) }
+                }
             }
         },
     ) {
