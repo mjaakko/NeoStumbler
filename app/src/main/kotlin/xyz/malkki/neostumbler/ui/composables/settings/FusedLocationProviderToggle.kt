@@ -7,10 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
 import xyz.malkki.neostumbler.R
 import xyz.malkki.neostumbler.constants.PreferenceKeys
@@ -20,13 +17,9 @@ import xyz.malkki.neostumbler.data.settings.getBooleanFlow
 import xyz.malkki.neostumbler.scanner.passive.PassiveScanManager
 import xyz.malkki.neostumbler.ui.composables.ToggleWithAction
 
-private fun Settings.fusedProviderEnabled(): Flow<Boolean> =
-    getSnapshotFlow()
-        .map { prefs -> prefs.getBoolean(PreferenceKeys.PREFER_FUSED_LOCATION) != false }
-        .distinctUntilChanged()
-
 @Composable
 fun FusedLocationProviderToggle(
+    defaultEnabled: Boolean,
     settings: Settings = koinInject(),
     passiveScanManager: PassiveScanManager = koinInject(),
     gpsStatusSource: GpsStatusSource = koinInject(),
@@ -34,7 +27,9 @@ fun FusedLocationProviderToggle(
     val context = LocalContext.current
 
     val preferFusedLocationProvider by
-        settings.fusedProviderEnabled().collectAsStateWithLifecycle(initialValue = true)
+        settings
+            .getBooleanFlow(PreferenceKeys.PREFER_FUSED_LOCATION, defaultEnabled)
+            .collectAsStateWithLifecycle(initialValue = defaultEnabled)
 
     val gpsAvailable by
         gpsStatusSource.isGpsAvailable().collectAsStateWithLifecycle(initialValue = false)

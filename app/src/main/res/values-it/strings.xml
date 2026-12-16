@@ -213,4 +213,7 @@
     <string name="geocoder_disabled_title">Disabilitato</string>
     <string name="third_party_licenses">Licenze di terze parti</string>
     <string name="privacy_policy">Politica sulla riservatezza</string>
+    <string name="prefer_fused_location_title">Preferire provider di posizione fuso</string>
+    <string name="prefer_fused_location_description">Il provider di posizione fuso può combinare dati da fonti anche non GPS per determinare la posizione</string>
+    <string name="fused_location_no_gps_warning">Il dispositivo non ha un ricevitore GPS</string>
 </resources>

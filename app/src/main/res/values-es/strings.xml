@@ -215,4 +215,7 @@
     <string name="geocoder_default_title">Por defecto</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="map_data_sources">Origen de datos del mapa</string>
+    <string name="prefer_fused_location_title">Preferir proveedor de ubicación combinado</string>
+    <string name="prefer_fused_location_description">El proveedor de ubicación combinado puede fusionar datos de otras fuentes además del GPS para determinar la ubicación</string>
+    <string name="fused_location_no_gps_warning">El dispositivo no tiene receptor GPS</string>
 </resources>

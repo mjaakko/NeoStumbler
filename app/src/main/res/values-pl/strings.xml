@@ -211,4 +211,7 @@
     <string name="map_tile_source_custom_url_description">Niestandardowy styl mapy URL</string>
     <string name="map_show_coverage_layer">Pokaż warstwę pokrycia</string>
     <string name="geocoder_disabled_title">Wyłączono</string>
+    <string name="prefer_fused_location_title">Preferuj lokalizację zespoloną</string>
+    <string name="prefer_fused_location_description">Dostawca lokalizacji zespolonej może łączyć dane z innych źródeł niż GPS, żeby określić lokalizację</string>
+    <string name="fused_location_no_gps_warning">Urządzenie nie ma odbiornika GPS</string>
 </resources>

@@ -263,4 +263,7 @@
     <string name="wifi_rtt_ranging_mode_always_description">Omskoodhya war efander untu mar ny skoodh an poynt-hedhas efander DiWi RTT</string>
     <string name="wifi_rtt_ranging_mode_twosided_title">Dewdu hepken</string>
     <string name="wifi_rtt_ranging_mode_twosided_description">Gul efander DiWi RTT hepken mar skoodh an poynt-hedhas efander dewdu</string>
+    <string name="prefer_fused_location_title">Preferya provier kesunys GPS</string>
+    <string name="prefer_fused_location_description">Provier kesunys GPS a yll kesunya data dhyworth devedhyansow anGPS rag determya an tyller</string>
+    <string name="fused_location_no_gps_warning">Nyns eus degemerell GPS vyth dhe\'n devis</string>
 </resources>

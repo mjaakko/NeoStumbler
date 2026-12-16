@@ -101,4 +101,6 @@
     <string name="mls_warning_title">MLS je ugašen</string>
     <string name="mls_warning_text">Mozilla Location Service je ugašen i više ne prihvata slanje podataka. Kao alternativa MLS-u, možete slati podatke na beaconDB, koji pruža servis kompatibilan sa MLS-om.\n\nNapominjemo da je beaconDB još uvek u fazi razvoja, što utiče na način na koji se vaši podaci obrađuju. Više informacija možete pročitati u <annotation link="privacy_policy">politici privatnosti</annotation>.\n\nDa li želite da postavite beaconDB kao krajnju tačku? Ovo se kasnije može podesiti u podešavanjima</string>
     <string name="endpoint">Krajnja tačka</string>
+    <string name="prefer_fused_location_title">Preferiraj objedinjeni pružalac lokacije</string>
+    <string name="prefer_fused_location_description">Objedinjeni pružalac lokacije može da kombinuje podatke iz drugih izvora pored GPS-a kako bi odredio lokaciju</string>
 </resources>

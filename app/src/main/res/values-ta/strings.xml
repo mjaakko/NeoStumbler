@@ -208,4 +208,7 @@
     <string name="geocoder_disabled_title">முடக்கப்பட்டது</string>
     <string name="third_party_licenses">மூன்றாம் தரப்பு உரிமங்கள்</string>
     <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
+    <string name="prefer_fused_location_title">இணைந்த இருப்பிட வழங்குநரை விரும்பு</string>
+    <string name="prefer_fused_location_description">இணைக்கப்பட்ட இருப்பிட வழங்குநர், இருப்பிடத்தைத் தீர்மானிக்க, சிபிஎச் அல்லாத பிற மூலங்களிலிருந்து தரவை இணைக்க முடியும்</string>
+    <string name="fused_location_no_gps_warning">சாதனத்தில் சிபிஎச் ரிசீவர் இல்லை</string>
 </resources>

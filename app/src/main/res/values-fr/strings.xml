@@ -259,4 +259,7 @@
     <string name="map_tile_source_custom_file_title">Fichier de personnalisation</string>
     <string name="map_always_in_light_mode">Toujours afficher la carte en mode clair</string>
     <string name="permission_rationale_local_network">Utiliser un point de terminaison d’un réseau local nécessite l’autorisation per les appareils à proximité</string>
+    <string name="prefer_fused_location_title">Préférer fused location provider</string>
+    <string name="prefer_fused_location_description">Fused location provider peut combiner les données à partir d\'autres sources que le GPS pour déterminer l\'emplacement</string>
+    <string name="fused_location_no_gps_warning">L\'appareil n\'a pas de récepteur GPS</string>
 </resources>

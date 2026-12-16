@@ -224,4 +224,7 @@
     <string name="restricted_areas_explanation">สามารถใช้พื้นที่จำกัดเพื่อหลีกเลี่ยงการสร้างรายงานในบริเวณที่ละเอียดอ่อน เช่น บ้านของคุณได้ การสแกนจะยังทำงานในพื้นที่เหล่านี้ แต่รายงานที่สร้างขึ้นในพื้นที่นั้นจะถูกละทิ้งโดยอัตโนมัติ \n\nโปรดระวังว่าช่องว่างของข้อมูลอาจเปิดเผยตำแหน่งของพื้นที่จำกัดของคุณโดยไม่ตั้งใจได้</string>
     <string name="db_schema_version">เวอร์ชัน Schema ฐานข้อมูล: %d</string>
     <string name="geocoder_settings_title">ตัวแปลงตำแหน่งเป็นที่อยู่</string>
+    <string name="prefer_fused_location_title">ใช้ผู้ให้บริการตำแหน่งแบบรวมเป็นหลัก</string>
+    <string name="prefer_fused_location_description">ผู้ให้บริการตำแหน่งแบบรวมจะรวมข้อมูลจากแหล่งอื่น ๆ นอกจาก GPS เพื่อคำนวณตำแหน่งที่ตั้งได้</string>
+    <string name="fused_location_no_gps_warning">อุปกรณ์ไม่มีภาครับสัญญาณ GPS</string>
 </resources>

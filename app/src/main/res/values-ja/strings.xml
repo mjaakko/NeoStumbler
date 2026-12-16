@@ -233,4 +233,7 @@
     <string name="geocoder_disabled_title">無効化</string>
     <string name="third_party_licenses">サードパーティライセンス</string>
     <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="prefer_fused_location_title">融合された位置予測プロバイダを優先する</string>
+    <string name="prefer_fused_location_description">融合された位置予測プロバイダは、GPS以外のソースからのデータを組み合わせることで位置情報を特定することができます</string>
+    <string name="fused_location_no_gps_warning">デバイスにはGNSS受信機が搭載されていません</string>
 </resources>

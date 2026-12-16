@@ -220,4 +220,6 @@
         <item quantity="two">לאחר יומיים</item>
         <item quantity="other">לאחר %d ימים</item>
     </plurals>
+    <string name="prefer_fused_location_title">העדפת ספק מיקום משולב</string>
+    <string name="prefer_fused_location_description">ספק מיקום משולב יכול לשלב נתונים ממקורות חוץ מGPS כדי לקבוע את המיקום</string>
 </resources>
