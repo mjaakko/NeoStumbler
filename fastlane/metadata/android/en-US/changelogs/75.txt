@@ -1,0 +1,4 @@
+* Map state is now restored when switching between tabs
+* Reports list is now sorted by timestamp when opening reports from the map screen
+* Minor bug fixes and performance improvements
+* Updated translations
