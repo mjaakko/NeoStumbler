@@ -231,4 +231,7 @@
     <string name="map_tile_source_custom_file_title">自定义文件</string>
     <string name="map_always_in_light_mode">地图总是使用亮色主题</string>
     <string name="permission_rationale_local_network">使用本地网络端点需要获取“附近设备”权限</string>
+    <string name="prefer_fused_location_title">偏好融合定位服务</string>
+    <string name="prefer_fused_location_description">融合定位服务可结合GPS以外的其他来源确定位置</string>
+    <string name="fused_location_no_gps_warning">此设备上没有GPS接收器</string>
 </resources>

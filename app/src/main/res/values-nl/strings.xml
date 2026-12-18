@@ -231,4 +231,7 @@
     <string name="wifi_rtt_ranging">Wi-Fi-afstands­meting</string>
     <string name="permission_rationale_wifi_rtt">Voor afstands­meting via Wi-Fi RTT zijn rechten vereist voor nabij­gelegen Wi-Fi-apparaten</string>
     <string name="psc">PSC: %s</string>
+    <string name="prefer_fused_location_title">Voorkeur geven aan gefuseerde locatie­aanbieder</string>
+    <string name="prefer_fused_location_description">Gefuseerde locatie­aanbieder kan gegevens van andere bronnen dan GPS combineren om de locatie te bepalen</string>
+    <string name="fused_location_no_gps_warning">Apparaat heeft geen GPS-ontvanger</string>
 </resources>

@@ -92,4 +92,5 @@
     <string name="import_data">Importă datele</string>
     <string name="import_raw_database">Importă baza de date brută</string>
     <string name="import_raw_database_description">importând o bază de date brută, vei rescrie baza de date existentă</string>
+    <string name="fused_location_no_gps_warning">Dispozitivul nu are un modul GPS</string>
 </resources>

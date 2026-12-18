@@ -203,4 +203,7 @@
     <string name="geocoder_disabled_title">已停用</string>
     <string name="third_party_licenses">第三方授權</string>
     <string name="privacy_policy">隱私權政策</string>
+    <string name="prefer_fused_location_title">偏好 Fused location provider</string>
+    <string name="prefer_fused_location_description">Fused location provider 可組合 GPS 之外來源以確定位置</string>
+    <string name="fused_location_no_gps_warning">此裝置沒有 GPS 接收器</string>
 </resources>

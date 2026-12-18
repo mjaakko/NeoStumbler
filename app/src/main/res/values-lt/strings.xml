@@ -232,4 +232,7 @@
         <item quantity="many">Po %d dienų</item>
         <item quantity="other">Po %d dienų</item>
     </plurals>
+    <string name="prefer_fused_location_title">Teikti pirmenybę jungtinei vietovės tarnybai</string>
+    <string name="prefer_fused_location_description">Jungtinė vietovės tarnyba gali kombinuoti vietovės nustatymo duomenis iš kitų šaltinių nei GPS</string>
+    <string name="fused_location_no_gps_warning">Įrenginyje neaptiktas GPS imtuvas</string>
 </resources>

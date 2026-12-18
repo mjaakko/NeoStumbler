@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.location.Location
 import android.location.LocationManager
+import android.os.Build
 import androidx.annotation.RequiresPermission
 import androidx.core.content.getSystemService
 import androidx.core.location.LocationListenerCompat
@@ -21,7 +22,10 @@ import xyz.malkki.neostumbler.core.observation.PositionObservation
 import xyz.malkki.neostumbler.executors.ImmediateExecutor
 import xyz.malkki.neostumbler.mapper.toPositionObservation
 
-class PlatformLocationSource(context: Context) : LocationSource {
+class PlatformLocationSource(
+    context: Context,
+    private val preferFusedProvider: Boolean = false,
+) : LocationSource {
     private val appContext = context.applicationContext
 
     @RequiresPermission(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -57,8 +61,11 @@ class PlatformLocationSource(context: Context) : LocationSource {
                 if (usePassiveProvider) {
                     LocationManager.PASSIVE_PROVIDER
                 } else {
-                    LocationManager.GPS_PROVIDER
+                    locationManager.fusedProviderOrNull().takeIf { preferFusedProvider }
+                        ?: LocationManager.GPS_PROVIDER
                 }
+
+            Timber.i("Using %s provider for location updates", provider)
 
             locationManager
                 .getLastKnownLocation(provider)
@@ -86,12 +93,24 @@ class PlatformLocationSource(context: Context) : LocationSource {
             awaitClose { LocationManagerCompat.removeUpdates(locationManager, locationListener) }
         }
     }
+}
 
-    private fun String?.locationProviderToPositionSource(): Position.Source {
-        return when (this) {
-            LocationManager.NETWORK_PROVIDER -> Position.Source.NETWORK
-            LocationManager.GPS_PROVIDER -> Position.Source.GPS
-            else -> Position.Source.FUSED
+/** Name of the fused location provider or null if not available */
+private fun LocationManager.fusedProviderOrNull(): String? {
+    val fusedProviderName =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            LocationManager.FUSED_PROVIDER
+        } else {
+            "fused"
         }
+
+    return fusedProviderName.takeIf { it in getProviders(true) }
+}
+
+private fun String?.locationProviderToPositionSource(): Position.Source {
+    return when (this) {
+        LocationManager.NETWORK_PROVIDER -> Position.Source.NETWORK
+        LocationManager.GPS_PROVIDER -> Position.Source.GPS
+        else -> Position.Source.FUSED
     }
 }

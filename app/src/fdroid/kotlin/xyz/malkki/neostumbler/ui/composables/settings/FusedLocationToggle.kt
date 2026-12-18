@@ -4,5 +4,5 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun FusedLocationToggle() {
-    // Not implemented in the F-Droid flavor
+    FusedLocationProviderToggle(defaultEnabled = false)
 }

@@ -205,4 +205,7 @@
     <string name="distance_to_estimated_location">Distancia até o local estimado: %d m</string>
     <string name="map_tile_source_custom_url_title">Personalizado</string>
     <string name="map_tile_source_custom_url_description">URL do estilo do mapa personalizado</string>
+    <string name="prefer_fused_location_title">Preferir provedor de localização combinada</string>
+    <string name="prefer_fused_location_description">O provedor de localização combinada combina dados de outras fontes além do GPS para determinar a localização</string>
+    <string name="fused_location_no_gps_warning">O dispositivo não tem um receptor de GPS</string>
 </resources>

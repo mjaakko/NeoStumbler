@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="prefer_fused_location_title">Preferya provier kesunys GPS</string>
-    <string name="prefer_fused_location_description">Provier kesunys GPS a yll kesunya data dhyworth devedhyansow anGPS rag determya an tyller</string>
-    <string name="fused_location_no_gps_warning">Nyns eus degemerell GPS vyth dhe\'n devis</string>
     <string name="autoscan_when_moving">Arhwilyansow awtomatek hag ow kwaya</string>
     <string name="autoscan_failed_to_enable_title">Ny yllir gallosegi arhwilyansow awtomatek</string>
     <string name="autoscan_failed_to_enable_description">Arhwilyansow awtomatek a dhevnydh awsonvos aktivita Gonisyow Google Play, may ny usi kavadow martesen war agas devis</string>

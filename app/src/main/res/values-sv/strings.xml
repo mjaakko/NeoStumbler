@@ -196,4 +196,7 @@
     <string name="distance_to_estimated_location">Avstånd till den uppskattade platsen: %d m</string>
     <string name="geocoder_disabled_title">Inaktiverad</string>
     <string name="map_show_coverage_layer">Visa täckningslager</string>
+    <string name="prefer_fused_location_title">Föredra kombinerad positionsleverantör</string>
+    <string name="prefer_fused_location_description">Den kombinerade positionsleverantören kan använda andra datakällor än GPS för att fastställa positionen</string>
+    <string name="fused_location_no_gps_warning">Enheten saknar GPS-mottagare</string>
 </resources>

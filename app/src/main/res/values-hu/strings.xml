@@ -208,4 +208,7 @@
     <string name="beacon_type_altbeacon">AltBeacon</string>
     <string name="map_data_sources">Térkép adatforrás</string>
     <string name="privacy_policy">Adatvédelmi irányelvek</string>
+    <string name="prefer_fused_location_title">Fúziós helyszolgáltatók előnyben részesítése</string>
+    <string name="prefer_fused_location_description">A helyfúziós szolgáltatás a GNSS-től eltérő forrásokból származó adatokat kombinálhatja</string>
+    <string name="fused_location_no_gps_warning">Az eszköznek nincs GNSS vevője</string>
 </resources>

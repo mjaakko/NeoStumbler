@@ -97,4 +97,5 @@
     <string name="waiting_for_location">Venter på data</string>
     <string name="reports_last_uploaded_never">Aldri</string>
     <string name="reports_empty">Ingen rapporter ennå</string>
+    <string name="prefer_fused_location_title">Foretrekk sammensveiset posisjonstilbyder</string>
 </resources>
