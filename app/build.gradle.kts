@@ -153,6 +153,16 @@ android {
             // https://github.com/Kotlin/kotlinx.coroutines#avoiding-including-the-debug-infrastructure-in-the-resulting-apk
             excludes += "DebugProbesKt.bin"
         }
+
+        jniLibs {
+            /**
+             * Don't strip debug symbols to keep builds reproducible as the NDK is not available in
+             * GitHub Actions.
+             *
+             * See https://github.com/mjaakko/NeoStumbler/issues/1385
+             */
+            keepDebugSymbols += "**/*.so"
+        }
     }
 
     splits {
