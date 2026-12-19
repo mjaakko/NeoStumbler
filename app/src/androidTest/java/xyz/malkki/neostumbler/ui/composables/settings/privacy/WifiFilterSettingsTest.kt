@@ -2,7 +2,6 @@ package xyz.malkki.neostumbler.ui.composables.settings.privacy
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isEditable
 import androidx.compose.ui.test.isFocusable
@@ -18,8 +17,6 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import org.awaitility.kotlin.await
-import org.awaitility.kotlin.untilAsserted
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Rule
@@ -68,7 +65,7 @@ class WifiFilterSettingsTest {
 
             composeTestRule.onNodeWithText(testContext.getString(R.string.save)).performClick()
 
-            await untilAsserted { composeTestRule.onNode(isDialog()).assertIsNotDisplayed() }
+            composeTestRule.onNode(isDialog()).assertDoesNotExist()
 
             val wifiFilterList =
                 settingsStore.data

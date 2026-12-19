@@ -403,6 +403,7 @@ dependencies {
 
     androidTestImplementation(libs.androidx.testJunit)
     androidTestImplementation(libs.androidx.testRules)
+    androidTestRuntimeOnly(libs.androidx.testEspresso)
 
     implementation(platform(libs.kotlinx.coroutinesBom))
     implementation(libs.kotlinx.coroutinesCore)
@@ -447,8 +448,6 @@ dependencies {
     testImplementation(libs.mockitoKotlin)
     testImplementation(testFixtures(project(":app:core:domain")))
     testImplementation(testFixtures(project(":app:data:settings:api")))
-
-    androidTestImplementation(libs.awaitilityKotlin)
 }
 
 // These dependencies cause issues when using Gradle 9.3.0+ for some reason
