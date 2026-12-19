@@ -131,8 +131,6 @@ multiplatformMarkdownRendererM3 = { module = "com.mikepenz:multiplatform-markdow
 
 mockitoKotlin = { module = "org.mockito.kotlin:mockito-kotlin", version = "6.4.0" }
 
-awaitilityKotlin = { module = "org.awaitility:awaitility-kotlin", version = "4.3.0" }
-
 aboutLibrariesCore = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
 aboutLibrariesCompose = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
 
