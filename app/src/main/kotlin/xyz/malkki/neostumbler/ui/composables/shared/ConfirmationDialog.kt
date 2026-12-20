@@ -8,7 +8,7 @@ import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun ConfirmationDialog(
-    title: String,
+    title: String?,
     description: String,
     positiveButtonText: String,
     negativeButtonText: String,
@@ -18,7 +18,12 @@ fun ConfirmationDialog(
     AlertDialog(
         properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true),
         onDismissRequest = onNegativeAction,
-        title = { Text(text = title) },
+        title =
+            if (title != null) {
+                { Text(text = title) }
+            } else {
+                null
+            },
         text = { Text(text = description) },
         confirmButton = {
             TextButton(onClick = onPositiveAction) { Text(text = positiveButtonText) }

@@ -287,6 +287,7 @@
         <item quantity="other">After %d days</item>
     </plurals>
     <string name="db_prune_never">Never</string>
+    <string name="db_prune_never_confirmation">The database will grow indefinitely, which can cause crashes.</string>
     <string name="manage_storage_title">Manage storage</string>
     <string name="db_size">Database size: %s</string>
     <string name="db_schema_version">Database schema version: %d</string>
