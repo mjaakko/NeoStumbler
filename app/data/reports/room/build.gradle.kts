@@ -14,7 +14,6 @@ dependencies {
     api(project(":app:data:reports:api"))
 
     api(libs.androidx.roomRuntime)
-    annotationProcessor(libs.androidx.roomCompiler)
     ksp(libs.androidx.roomCompiler)
     implementation(libs.androidx.room)
     implementation(libs.androidx.roomPaging)

@@ -1,6 +1,7 @@
 package xyz.malkki.neostumbler.db
 
-import androidx.room.withTransaction
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -35,29 +36,31 @@ class RoomReportRemover(private val reportDatabaseManager: ReportDatabaseManager
 
         val database = reportDatabaseManager.reportDb.value
 
-        return database.withTransaction {
-            val reportDao = database.reportDao()
+        return database.useWriterConnection { transactor ->
+            transactor.immediateTransaction {
+                val reportDao = database.reportDao()
 
-            val reportsInsideBoundingBox =
-                reportDao
-                    .getReportsInsideBoundingBox(
-                        minLatitude = bottomLeft.latitude,
-                        minLongitude = bottomLeft.longitude,
-                        maxLatitude = topRight.latitude,
-                        maxLongitude = topRight.longitude,
-                    )
-                    .first()
+                val reportsInsideBoundingBox =
+                    reportDao
+                        .getReportsInsideBoundingBox(
+                            minLatitude = bottomLeft.latitude,
+                            minLongitude = bottomLeft.longitude,
+                            maxLatitude = topRight.latitude,
+                            maxLongitude = topRight.longitude,
+                        )
+                        .first()
 
-            val reportsToDelete =
-                reportsInsideBoundingBox
-                    .filter { report ->
-                        LatLng(latitude = report.latitude, longitude = report.longitude)
-                            .distanceTo(center) <= radius
-                    }
-                    .map { it.id }
-                    .toLongArray()
+                val reportsToDelete =
+                    reportsInsideBoundingBox
+                        .filter { report ->
+                            LatLng(latitude = report.latitude, longitude = report.longitude)
+                                .distanceTo(center) <= radius
+                        }
+                        .map { it.id }
+                        .toLongArray()
 
-            reportDao.delete(*reportsToDelete)
+                reportDao.delete(*reportsToDelete)
+            }
         }
     }
 }

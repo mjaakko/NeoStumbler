@@ -3,7 +3,6 @@ package xyz.malkki.neostumbler.db.extensions
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.sqlite.db.SupportSQLiteDatabase
-import java.io.IOException
 import java.nio.file.Path
 import java.nio.file.Paths
 import kotlin.io.path.copyTo
@@ -16,11 +15,11 @@ internal suspend fun SupportSQLiteDatabase.getEstimatedSize(): Long =
     withContext(Dispatchers.IO) {
         query("SELECT page_count * page_size FROM pragma_page_count, pragma_page_size").use { cursor
             ->
-            if (!cursor.moveToFirst()) {
-                throw IOException()
+            if (cursor.moveToFirst()) {
+                cursor.getLong(0)
+            } else {
+                throw java.io.IOException()
             }
-
-            cursor.getLong(0)
         }
     }
 
