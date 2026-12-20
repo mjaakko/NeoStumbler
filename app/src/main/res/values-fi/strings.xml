@@ -283,6 +283,7 @@
         <item quantity="other">%d päivän jälkeen</item>
     </plurals>
     <string name="db_prune_never">Ei ikinä</string>
+    <string name="db_prune_never_confirmation">Tietokannan koko kasvaa rajoittamattomasti, mikä voi aiheuttaa sovelluksen kaatumisen.</string>
     <string name="manage_storage_title">Hallinnoi tilan käyttöä</string>
     <string name="db_size">Tietokannan koko: %s</string>
     <string name="db_schema_version">Tietokannan skeeman versio: %d</string>
