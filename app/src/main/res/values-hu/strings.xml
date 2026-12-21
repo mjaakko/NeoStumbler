@@ -211,4 +211,23 @@
     <string name="prefer_fused_location_title">Fúziós helyszolgáltatók előnyben részesítése</string>
     <string name="prefer_fused_location_description">A helyfúziós szolgáltatás a GNSS-től eltérő forrásokból származó adatokat kombinálhatja</string>
     <string name="fused_location_no_gps_warning">Az eszköznek nincs GNSS vevője</string>
+    <string name="no_file_selected">Nincs fájl kiválasztva</string>
+    <string name="select_file">Fájlválasztás</string>
+    <string name="scanning_start_error_not_in_foreground">A szkennelés elindítása nem sikerült.\nNyisd meg az alkalmazást és próbáld újra.</string>
+    <string name="scanning_status_paused">Szkennelés <annotation style="status">szünetel</annotation></string>
+    <string name="psc">PSC: %s</string>
+    <string name="local_endpoint_warning">Helyi hálózati végpont</string>
+    <string name="restricted_areas_settings_title">Védett területek</string>
+    <plurals name="restricted_areas_settings_description">
+        <item quantity="one">%d védett terület mentve</item>
+        <item quantity="other">%d védett terület mentve</item>
+    </plurals>
+    <string name="restricted_areas_explanation">A védett területek segítségével elkerülheted a naplózást érzékeny területek környékén (például az otthonodnál). Ezen a területen belül az adatokat a program továbbra is szkenneli, de nem menti.\n\nVigyázz, mert az adatokban lévő hiány felfedheti a védett területet!</string>
+    <string name="restricted_areas_delete">Védett terület törlése</string>
+    <string name="restricted_areas_delete_confirmation">Biztos törölni szeretnéd a kiválasztott területet?</string>
+    <string name="restricted_areas_add">Védett terület hozzáadása</string>
+    <string name="pause_scanning_when_overheating">Szüneteltetés, ha az eszköz túlmelegszik</string>
+    <string name="beacon_scan_frequency">Bluetooth szkennelés gyakorisága</string>
+    <string name="wifi_rtt_ranging_mode_never_title">Soha</string>
+    <string name="wifi_rtt_ranging_mode_always_title">Mindig</string>
 </resources>
