@@ -1,0 +1,4 @@
+* L’état de la carte est désormais rétabli lors du passage d’un onglet à l’autre
+* La liste des rapports est désormais triée par horodatage lors de l’ouverture de rapports depuis l’écran de la carte
+* Corrections de bugs mineurs et améliorations des performances
+* Traductions mises à jour
