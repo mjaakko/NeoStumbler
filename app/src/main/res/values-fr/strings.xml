@@ -254,7 +254,7 @@
     <string name="permission_rationale_wifi_rtt">La mesure de distance Wi-Fi RTT nécessite une permission pour accéder aux appareils Wi-Fi aux proximité</string>
     <string name="no_file_selected">Aucun fichier sélectionné</string>
     <string name="select_file">Sélectionner un fichier</string>
-    <string name="scanning_start_error_not_in_foreground">Échec du lancement du scan.\nOuvrez d’application et réessayez.</string>
+    <string name="scanning_start_error_not_in_foreground">Échec du lancement du scan.\nOuvrez l’application et réessayez.</string>
     <string name="local_endpoint_warning">Point de terminaison du réseau local</string>
     <string name="map_tile_source_custom_file_title">Fichier de personnalisation</string>
     <string name="map_always_in_light_mode">Toujours afficher la carte en mode clair</string>
@@ -262,4 +262,6 @@
     <string name="prefer_fused_location_title">Préférer fused location provider</string>
     <string name="prefer_fused_location_description">Fused location provider peut combiner les données à partir d\'autres sources que le GPS pour déterminer l\'emplacement</string>
     <string name="fused_location_no_gps_warning">L\'appareil n\'a pas de récepteur GPS</string>
+    <string name="beacon_scan_frequency">Fréquence de scan des beacons Bluetooth</string>
+    <string name="db_prune_never_confirmation">La base de données continuera de croître indéfiniment, ce qui peut provoquer des plantages.</string>
 </resources>
