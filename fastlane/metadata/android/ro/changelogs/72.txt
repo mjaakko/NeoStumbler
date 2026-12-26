@@ -1,0 +1,6 @@
+* Folosirea unui endpoint în rețeaua locală solicită acum permisiunea pentru rețeaua locală pe Android 17+
+* Optimizare pentru reîncărcarea rapoartelor prin încărcarea unui singur lot de rapoarte în memorie odată
+* Mică îmbunătățire a interfeței
+* Rezolvată o eroare care apărea la deschiderea setărilor pentru prima dată
+* Dependențe actualizate
+* Traduceri actualizate
