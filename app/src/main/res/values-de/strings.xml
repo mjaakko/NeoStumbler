@@ -241,4 +241,5 @@
     <string name="prefer_fused_location_title">Anbieter eines kombinierten Standorts bevorzugen</string>
     <string name="prefer_fused_location_description">Der Anbieter eines kombinierten Standorts kombiniert Daten anderer Quellen als GPS, um den Standort zu bestimmen</string>
     <string name="fused_location_no_gps_warning">Gerät hat keinen GPS-Empfänger</string>
+    <string name="db_prune_never_confirmation">Die Datenbank wird unbegrenzt wachsen, was zu Abstürzen führen kann.</string>
 </resources>
