@@ -41,7 +41,7 @@
     <string name="start_scanning">Pornește scanarea</string>
     <string name="stop_scanning">Oprește scanarea</string>
     <string name="scanning_start_error_not_in_foreground">Nu s-a putut începe scanarea.\nDeschide aplicația și încearcă din nou.</string>
-    <string name="scanning_status_active">Scanarea <annotation style="status">activ</annotation></string>
+    <string name="scanning_status_active">Scanare <annotation style="status">activă</annotation></string>
     <string name="scanning_status_paused">Scanarea <annotation style="status">pe pauză</annotation></string>
     <string name="scanning_status_not_active">Scanarea <annotation style="status">inactivă</annotation></string>
     <string name="delete_report">Șterge raportul</string>
@@ -93,4 +93,18 @@
     <string name="import_raw_database">Importă baza de date brută</string>
     <string name="import_raw_database_description">importând o bază de date brută, vei rescrie baza de date existentă</string>
     <string name="fused_location_no_gps_warning">Dispozitivul nu are un modul GPS</string>
+    <string name="report_upload_notification_channel_name">Încărcarea rapoartelor</string>
+    <string name="import_database_not_valid">Fișierul selectat nu conține o bază de date validă</string>
+    <plurals name="import_database_successful">
+        <item quantity="one">Bază de date importată cu un raport</item>
+        <item quantity="few">Bază de date importată cu %d rapoarte</item>
+        <item quantity="other">Bază de date importată cu %d de rapoarte</item>
+    </plurals>
+    <string name="reupload_data">Reîncarcă datele</string>
+    <string name="wifis">Rețele Wi-Fi</string>
+    <string name="cells">Celule telefonie</string>
+    <string name="beacons">Beacon-uri bluetooth</string>
+    <string name="mls_warning_title">MLS s-a închis</string>
+    <string name="mls_warning_text">Serviciul de Localizare Mozilla (MLS) s-a închis și nu mai primește date. Ca alternativă la MLS, poți trimite datele către beaconDB, care oferă un serviciu compatibil cu MLS\n\nTe rugăm să reții că beaconDB este încă în dezvoltare și acest lucru afectează modul în care sunt gestionate datele tale. Poți citi <annotation link="privacy_policy">Politica de confidențialitate</annotation> pentru mai multe informații\n\nVrei să setezi beaconDB ca endpoint? Acest lucru poate fi configurat mai târziu în setări</string>
+    <string name="endpoint">Endpoint</string>
 </resources>
