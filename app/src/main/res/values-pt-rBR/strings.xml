@@ -251,4 +251,5 @@
     <string name="prefer_fused_location_title">Preferir provedor de localização unido</string>
     <string name="prefer_fused_location_description">Esse provedor de localização pode combinar dados de outras fontes para determinar a localização</string>
     <string name="fused_location_no_gps_warning">O dispositivo não tem um receptor de GPS</string>
+    <string name="db_prune_never_confirmation">O banco de dados crescerá sem limites, o que pode causar travamentos.</string>
 </resources>
