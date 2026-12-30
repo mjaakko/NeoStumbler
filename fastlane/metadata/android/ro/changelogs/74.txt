@@ -1,0 +1,12 @@
+Funcționalități
+* Rapoartele conțin acum copii ale celulelor de telefonie partajate de mai mulți operatori de rețea
+* Interval dinamic de scanare a beacon-urilor Bluetooth
+* Date Wi-Fi RTT adăugate la exporturile CSV
+* Bară de progres adăugată la notificările de export CSV
+
+Corecții
+* Corectată filtrarea automată a dispozitivelor aflate în mișcare
+* Corectată o eroare care făcea aplicația să se blocheze pe ecranul hărții pe unele dispozitive
+
+Altele
+* Dependențe și Traduceri actualizate

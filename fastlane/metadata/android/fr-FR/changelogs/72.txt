@@ -1,0 +1,6 @@
+* L’utilisation d’un point de terminaison sur le réseau local nécessite désormais une autorisation d’accès au réseau local sur Android 17 et versions ultérieures
+* Optimisation du renvoi des rapports : un seul lot de rapports est chargé en mémoire à la fois
+* Quelques améliorations mineures de l’interface utilisateur
+* Correction d’un plantage lors de la première ouverture des paramètres
+* Mise à jour des dépendances
+* Mise à jour des traductions

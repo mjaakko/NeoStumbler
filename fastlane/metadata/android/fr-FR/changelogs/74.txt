@@ -1,0 +1,13 @@
+Nouveautés
+* Les rapports incluent désormais des copies des antennes-relais partagées par plusieurs opérateurs de réseau
+* Intervalle dynamique de balayage des balises Bluetooth
+* Ajout des données Wi-Fi RTT aux exports CSV
+* Ajout d’une barre de progression aux notifications d’export CSV
+
+Corrections
+* Correction du filtrage automatique des appareils en mouvement
+* Correction d’un plantage sur l’écran de la carte sur certains appareils
+
+Autres
+* Mise à jour des dépendances
+* Mise à jour des traductions

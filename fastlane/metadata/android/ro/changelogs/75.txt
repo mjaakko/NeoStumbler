@@ -1,0 +1,4 @@
+* Starea hărții este acum restaurată atunci când comuți între ferestre
+* Lista de rapoarte este acum sortată în funcție de momentul creării când deschizi rapoartele din ecranul hărții
+* Corecții minore de bug-uri și îmbunătățiri de performanță
+* Traduceri actualizate
