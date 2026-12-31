@@ -29,8 +29,8 @@ android {
 
     defaultConfig {
         applicationId = "xyz.malkki.neostumbler"
-        versionCode = 75
-        versionName = "2.5.1"
+        versionCode = 76
+        versionName = "2.5.2"
 
         androidResources {
             // Configure supported languages here to avoid including incomplete translations in the

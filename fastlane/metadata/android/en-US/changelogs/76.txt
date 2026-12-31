@@ -1,0 +1,4 @@
+* Added support for using fused location provider on the fdroid variant
+* Added warning about possible crashes when never deleting reports from the DB
+* Fixed ANR in the storage management dialog
+* Updated translations
