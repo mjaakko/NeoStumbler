@@ -12,14 +12,14 @@ jobs:
     name: Build release APKs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
+      - uses: actions/checkout@v7.0.1
       - name: Set up JDK 21
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v5
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'temurin'
           java-version: '21'
       - name: Set up Gradle build action
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@v6.4.1
       - name: Get version name
         id: get-version
         run: echo "VERSION_NAME=$(./gradlew -q printVersionName)" >> $GITHUB_OUTPUT
@@ -50,7 +50,7 @@ jobs:
           VERSION_CODE="$(./gradlew -q printVersionCode)"
           echo "CHANGELOG_PATH=fastlane/metadata/android/en-US/changelogs/${VERSION_CODE}.txt" >> $GITHUB_OUTPUT
       - name: Upload APKs as assets to the GitHub release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2
+        uses: softprops/action-gh-release@v3.0.4
         with:
           name: ${{ steps.get-version.outputs.VERSION_NAME }}
           body: ""
@@ -71,7 +71,7 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
         run: ./gradlew :app:buildAccrescentApks
       - name: Upload release APK set as build artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: app-fullDefaultRelease.apks
           path: app/build/neostumbler-fullDefault.apks
@@ -85,7 +85,7 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
         run: ./gradlew :app:bundleFullGplayRelease
       - name: Upload app bundle as build artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: app-full-gplay-release.aab
           path: app/build/outputs/bundle/fullGplayRelease/app-full-gplay-release.aab
