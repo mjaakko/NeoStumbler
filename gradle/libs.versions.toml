@@ -134,7 +134,7 @@ mockitoKotlin = { module = "org.mockito.kotlin:mockito-kotlin", version = "6.4.0
 aboutLibrariesCore = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
 aboutLibrariesCompose = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
 
-androidBeaconLibrary = { module = "org.altbeacon:android-beacon-library", version = "2.21.2" }
+androidBeaconLibrary = { module = "org.altbeacon:android-beacon-library", version = "2.22.0" }
 
 bundletool = { module = "com.android.tools.build:bundletool", version = "1.18.3" }
 
