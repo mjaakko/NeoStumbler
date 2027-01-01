@@ -21,7 +21,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
       - name: Check code formatting with ktfmt
         run: ./gradlew ktfmtCheck
       - name: Analyze code quality with Detekt

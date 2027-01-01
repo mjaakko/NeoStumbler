@@ -37,7 +37,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
       - name: Build project
         id: build
         # Gradle build cache does not work with CodeQL
