@@ -157,7 +157,7 @@ ksp = { id = "com.google.devtools.ksp", version = "2.3.14" }
 
 ktfmt = { id = "com.ncorti.ktfmt.gradle", version = "0.27.0" }
 
-detekt = { id = "dev.detekt", version = "2.0.0-alpha.6" }
+detekt = { id = "dev.detekt", version = "2.0.0-alpha.8" }
 
 dependency-analysis = { id = "com.autonomousapps.dependency-analysis", version = "3.21.0" }
 
