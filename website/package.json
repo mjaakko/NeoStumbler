@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@tailwindcss/typography": "0.5.20",
-    "@tailwindcss/vite": "4.3.3",
+    "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.3",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.3.5"
   }
 }
